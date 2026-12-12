@@ -1,0 +1,134 @@
+{
+ "code": "BT-105",
+ "name": "Engineering Graphics",
+ "icon": "📏",
+ "syllabus": [
+  {
+   "unit": 1,
+   "title": "Introduction to Engineering Drawing",
+   "topics": [
+    "Principles of engineering graphics and their significance",
+    "Drawing instruments",
+    "Lettering",
+    "Conic sections including rectangular hyperbola (general method)",
+    "Cycloid",
+    "Epicycloid",
+    "Hypocycloid and involute",
+    "Scales – plain",
+    "Diagonal and vernier"
+   ]
+  },
+  {
+   "unit": 2,
+   "title": "Orthographic Projections",
+   "topics": [
+    "Principles and conventions",
+    "Projections of points and lines inclined to both planes",
+    "Projections of planes inclined to planes",
+    "Auxiliary planes"
+   ]
+  },
+  {
+   "unit": 3,
+   "title": "Projections of Regular Solids",
+   "topics": [
+    "Solids inclined to both planes",
+    "Auxiliary views",
+    "Simple annotation",
+    "Dimensioning and scale",
+    "Floor plans with windows",
+    "Doors and fixtures (WC, bath, sink, shower)"
+   ]
+  },
+  {
+   "unit": 4,
+   "title": "Sections and Development of Surfaces",
+   "topics": [
+    "Sections and sectional views of prism",
+    "Cylinder",
+    "Pyramid",
+    "Cone",
+    "Auxiliary views",
+    "Development of surfaces of right regular solids",
+    "Sectional orthographic views of solids",
+    "Industrial objects and dwellings (foundation to slab)"
+   ]
+  },
+  {
+   "unit": 5,
+   "title": "Isometric Projections",
+   "topics": [
+    "Isometric scale",
+    "Isometric views and conventions",
+    "Isometric views of lines",
+    "Planes",
+    "Simple and compound solids",
+    "Conversion of isometric to orthographic views and vice-versa"
+   ]
+  },
+  {
+   "unit": 6,
+   "title": "Overview of Computer Graphics",
+   "topics": [
+    "Computer technologies in graphical communication",
+    "CAD software theory: menus",
+    "Toolbars",
+    "Drawing area",
+    "Dialog boxes",
+    "Shortcut menus",
+    "Command line",
+    "Status bar",
+    "Zoom",
+    "Select and erase",
+    "Isometric views in CAD"
+   ]
+  },
+  {
+   "unit": 7,
+   "title": "Customisation & CAD Drawing",
+   "topics": [
+    "Page and printer set-up",
+    "Scale",
+    "Units and limits",
+    "ISO and ANSI standards for dimensioning and tolerancing",
+    "Orthographic constraints",
+    "Object snap",
+    "Coordinate input methods for lines and circles"
+   ]
+  },
+  {
+   "unit": 8,
+   "title": "Annotations, Layering & Other Functions",
+   "topics": [
+    "Dimensions and annotations",
+    "Layers",
+    "Extend/lengthen",
+    "Printing",
+    "Sectional views of composite solids",
+    "CAD modelling of parts and assemblies",
+    "Parametric and non-parametric solid",
+    "Surface and wireframe models",
+    "Projection theory and sketching",
+    "Dimensioning and tolerancing",
+    "Multiviews of dwellings"
+   ]
+  },
+  {
+   "unit": 9,
+   "title": "Team Design Project",
+   "topics": [
+    "Geometry and topology of engineered components",
+    "2D blueprints and 3D wireframe/shaded solids",
+    "Meshed topologies",
+    "Tool-path generation",
+    "GD&T",
+    "Solid-modelling of components and assemblies",
+    "Floor plans",
+    "Colour coding",
+    "Sectional elevation (foundation to ceiling)",
+    "Introduction to BIM"
+   ]
+  }
+ ],
+ "units": []
+}

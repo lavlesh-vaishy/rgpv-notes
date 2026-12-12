@@ -117,7 +117,7 @@ const DEFAULT_SUBJECTS = [
 ];
 
 /* ================= STATE ================= */
-const S = {order:[], raw:{}, missing:{}, edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}};
+const S = {order:[], raw:{}, missing:{}, papers:[], edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}};
 let auth=null, db=null;
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -140,6 +140,7 @@ async function loadContent(){
     try{const r=await fetch("content/"+c+".json",{cache:"no-cache"}); if(!r.ok) throw 0; S.raw[c]=await r.json();}
     catch(e){const d=DEFAULT_SUBJECTS.find(s=>s.code===c)||{code:c,name:c,icon:"📘"}; S.raw[c]={code:c,name:d.name,icon:d.icon,syllabus:[],units:[]}; S.missing[c]=true;}
   }));
+  try{const r=await fetch("content/papers.json",{cache:"no-cache"}); if(r.ok) S.papers=await r.json();}catch(e){}
   S.cache={};
 }
 /* merge JSON content with Firestore admin edits */
@@ -220,6 +221,7 @@ function vHome(){
   h+=`<div class="grid">`+S.order.map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
    <a class="tile" href="#/syllabus"><div class="e">📋</div><b>Syllabus</b><small>Unit-wise</small></a>
+   <a class="tile" href="#/papers"><div class="e">📝</div><b>Previous Papers</b><small>2022 se ab tak • ${S.papers.length} PDF</small></a>
    <a class="tile" href="#/solutions"><div class="e">✅</div><b>Solutions</b><small>Topic-wise Q&A</small></a>
    <a class="tile" href="#/search"><div class="e">🔍</div><b>Search</b><small>Koi bhi topic dhoondhein</small></a>
    <a class="tile" href="#/bookmarks"><div class="e">⭐</div><b>Bookmarks</b><small>${LS.get("bm",[]).length} saved</small></a></div>`;
@@ -232,10 +234,22 @@ function vSyllabus(code){
   if(!code) return `<h2>Syllabus</h2><p class="muted small">RGPV B.Tech 1st Year (Group A) – subject chunein</p>`+S.order.map(c=>{const s=subj(c);return `<a class="item" href="#/syllabus/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c}</small></div><div class="ar">›</div></a>`}).join("");
   const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
   let h=crumb([["Syllabus","#/syllabus"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2>`;
+  const np=S.papers.filter(p=>p.code===code).length;
+  if(np) h+=`<a class="item" href="#/papers/${code}"><div class="ic">📝</div><div class="t"><b>Previous Year Papers</b><small>${np} papers • 2022 se ab tak</small></div><div class="ar">›</div></a>`;
   if(!s.syllabus.length) return h+`<div class="empty">Syllabus jald upload hoga.</div>`;
   h+=s.syllabus.map(u=>`<div class="card syl"><b>Unit ${u.unit}: ${esc(u.title)}</b><ol>${(u.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
    ${S.user?`<div class="btns"><a class="btn sm sec" href="#/notes/${code}/${u.unit}">📁 Notes</a><a class="btn sm sec" href="#/solutions/${code}/${u.unit}">✅ Solutions</a></div>`:""}</div>`).join("");
   return h;
+}
+
+function vPapers(code){
+  setTitle("📝 Previous Papers");
+  if(!code) return `<h2>Previous Year Papers</h2><p class="muted small">RGPV B.Tech 1st Year • Nov 2022 se Jun 2026 tak • subject chunein</p>`+S.order.map(c=>{const s=subj(c);const n=S.papers.filter(p=>p.code===c).length;return `<a class="item" href="#/papers/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c} • ${n?n+" papers":"jald aa rahe hain"}</small></div><div class="ar">›</div></a>`}).join("");
+  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  const list=S.papers.filter(p=>p.code===code).sort((a,b)=>b.sort-a.sort);
+  let h=crumb([["Papers","#/papers"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2><p class="muted small">PDF tap karein – khulega / download hoga.</p>`;
+  if(!list.length) return h+`<div class="empty">Papers jald upload honge.</div>`;
+  return h+list.map(p=>`<a class="item" href="${esc(p.file)}" target="_blank" rel="noopener"><div class="ic">📄</div><div class="t"><b>${esc(p.exam)}</b><small>${code} • RGPV End Sem</small></div><div class="ar">PDF</div></a>`).join("")+`<p class="muted small">Source: rgpvonline.com</p>`;
 }
 
 function vNotes(code,unit,mode){
@@ -455,6 +469,7 @@ function render(){
   if(!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r)) html=`<div class="empty">Loading…</div>`;
   else switch(r){
     case "syllabus": html=vSyllabus(a);break;
+    case "papers": html=vPapers(a);break;
     case "notes": html=vNotes(a,b,"notes");break;
     case "solutions": html=vNotes(a,b,"sol");break;
     case "topic": html=vTopic(a,"notes");break;
@@ -469,7 +484,7 @@ function render(){
     default: html=vHome();
   }
   $("#app").innerHTML=html;
-  const tab={syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
+  const tab={papers:"syllabus",syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
   document.querySelectorAll("#tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
   $("#backBtn").style.visibility=r?"visible":"hidden";
 }
