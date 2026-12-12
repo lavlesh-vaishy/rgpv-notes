@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RGPV Notes – B.Tech 1st Year</title>
+<meta name="description" content="RGPV B.Tech 1st year Group A notes, syllabus, solutions aur PDF – Hinglish mein.">
+<meta name="theme-color" content="#3b2fc9">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fb;--card:#fff;--tx:#1b1d2a;--mut:#6b7086;--bd:#e3e5ef;--pr:#3b2fc9;--pr2:#eceafe;--acc:#ffb300;--ok:#1a9b5b;--bad:#d93a3a;--sh:0 1px 3px rgba(20,20,60,.08)}
+html.dark{--bg:#0f1117;--card:#1a1d27;--tx:#e8e9f1;--mut:#9aa0b6;--bd:#2b2f3d;--pr:#8f86ff;--pr2:#262246;--sh:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;font-size:16px;line-height:1.55;padding-bottom:76px}
+a{color:var(--pr)}
+header{position:sticky;top:0;z-index:20;background:var(--pr);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+header h1{font-size:17px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:10px;width:38px;height:38px;font-size:18px;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:14px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs a{flex:1;text-align:center;text-decoration:none;color:var(--mut);font-size:11.5px;padding:7px 0 8px}
+nav.tabs a span{display:block;font-size:21px;line-height:1.2}
+nav.tabs a.on{color:var(--pr);font-weight:700}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.row{display:flex;align-items:center;gap:10px}
+.item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:8px;text-decoration:none;color:var(--tx);cursor:pointer}
+.item .ic{font-size:24px;width:36px;text-align:center;flex:none}
+.item .t{flex:1;min-width:0}.item .t b{display:block;font-weight:600}.item .t small{color:var(--mut)}
+.item .ar{color:var(--mut)}
+.crumb{font-size:13px;color:var(--mut);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px}
+.crumb a{text-decoration:none}
+h2{font-size:20px;margin:4px 0 12px}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:10px;padding:9px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:var(--pr);color:#fff;text-decoration:none}
+.btn.sec{background:var(--pr2);color:var(--pr)}.btn.bad{background:var(--bad)}.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.6}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input,textarea,select{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);margin:4px 0 10px}
+textarea{min-height:90px;font-family:ui-monospace,Consolas,monospace;font-size:13px}
+label{font-size:13px;color:var(--mut);font-weight:600}
+.muted{color:var(--mut)}.small{font-size:13px}
+.pill{display:inline-block;background:var(--pr2);color:var(--pr);border-radius:20px;padding:2px 10px;font-size:12px;font-weight:600}
+.notes{overflow-wrap:anywhere}
+.notes h3{color:var(--pr);margin:18px 0 6px;font-size:18px}
+.notes table{border-collapse:collapse;width:100%;margin:8px 0;font-size:14px;display:block;overflow-x:auto}
+.notes td,.notes th{border:1px solid var(--bd);padding:6px 8px;text-align:left}
+.notes th{background:var(--pr2)}
+.notes figure{margin:14px 0;background:#fff;color:#111;border:1px solid var(--bd);border-radius:12px;padding:10px;text-align:center}
+.notes figure svg{max-width:100%;height:auto}
+.notes figcaption{font-size:13px;color:#555;margin-top:6px}
+.notes img{max-width:100%}
+.tricks{background:#fff8e1;border:1px dashed #f0b400;border-radius:12px;padding:10px 14px;margin:14px 0;color:#4a3b00}
+html.dark .tricks{background:#2e2710;color:#ffe9a6;border-color:#8a6d00}
+.tricks h4{margin:0 0 6px}
+.qa{border:1px solid var(--bd);border-radius:12px;margin-bottom:10px;background:var(--card);overflow:hidden}
+.qa summary{padding:12px;cursor:pointer;font-weight:600;list-style:none}
+.qa summary::before{content:"Q. ";color:var(--pr)}
+.qa .a{padding:0 14px 12px;border-top:1px solid var(--bd)}
+.syl ol{margin:6px 0 0;padding-left:20px}.syl li{margin:3px 0}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:10px;z-index:99;font-size:14px;max-width:90%}
+.hero{background:linear-gradient(135deg,var(--pr),#6a3fd6);color:#fff;border-radius:16px;padding:18px;margin-bottom:14px}
+.hero h2{margin:0 0 4px;color:#fff}.hero p{margin:0;opacity:.9;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:12px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;text-decoration:none;color:var(--tx)}
+.tile .e{font-size:28px}.tile b{display:block;margin-top:4px;font-size:14px}.tile small{color:var(--mut)}
+.star{background:none;border:0;font-size:22px;cursor:pointer;color:var(--acc)}
+.navrow{display:flex;justify-content:space-between;gap:8px;margin-top:14px}
+.navrow a{flex:1;font-size:13px}
+.qaedit{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:98;display:none;align-items:center;justify-content:center;color:#fff;font-weight:600;flex-direction:column;gap:8px}
+@media(min-width:760px){body{padding-bottom:20px;padding-top:0}nav.tabs{position:sticky;top:58px;bottom:auto;max-width:860px;margin:0 auto;border:1px solid var(--bd);border-radius:0 0 14px 14px}}
+</style>
+</head>
+<body>
+<header>
+  <button id="backBtn" title="Back" onclick="history.length>1?history.back():go('#/')">←</button>
+  <h1 id="hTitle">📚 RGPV Notes</h1>
+  <button title="Search" onclick="go('#/search')">🔍</button>
+  <button id="themeBtn" title="Dark/Light" onclick="toggleTheme()">🌙</button>
+</header>
+<nav class="tabs" id="tabs">
+  <a href="#/" data-t="home"><span>🏠</span>Home</a>
+  <a href="#/syllabus" data-t="syllabus"><span>📋</span>Syllabus</a>
+  <a href="#/notes" data-t="notes"><span>📁</span>Notes</a>
+  <a href="#/solutions" data-t="solutions"><span>✅</span>Solutions</a>
+  <a href="#/me" data-t="me"><span>👤</span>Account</a>
+</nav>
+<main id="app"><div class="empty">Loading…</div></main>
+<div id="overlay"><div style="font-size:32px">⏳</div><div id="ovTxt">PDF ban raha hai…</div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+/* ================= CONFIG ================= */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyAxBkUE5ZC_tuLkYcSkQz2_PRkvjcbfTSc",
+  authDomain: "rgpv-notes-8bc2e.firebaseapp.com",
+  projectId: "rgpv-notes-8bc2e",
+  storageBucket: "rgpv-notes-8bc2e.firebasestorage.app",
+  messagingSenderId: "67471307173",
+  appId: "1:67471307173:web:0a2f9315f83882f6dbf84c"
+};
+const ADMIN_EMAILS = ["lavleshvaishy96@gmail.com","lavleshkumarvaishy396@gmail.com"];
+const APP_VERSION = "1";
+/* Default subject list (used only if content/index.json is missing) */
+const DEFAULT_SUBJECTS = [
+ {code:"BT-101",name:"Engineering Chemistry",icon:"🧪"},
+ {code:"BT-102",name:"Mathematics-I",icon:"📐"},
+ {code:"BT-103",name:"English for Communication",icon:"🗣️"},
+ {code:"BT-104",name:"Basic Electrical & Electronics Engg.",icon:"⚡"},
+ {code:"BT-105",name:"Engineering Graphics",icon:"📏"}
+];
+
+/* ================= STATE ================= */
+const S = {order:[], raw:{}, missing:{}, edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}};
+let auth=null, db=null;
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS = {get:(k,d)=>{try{return JSON.parse(localStorage.getItem("rgpv_"+k))??d}catch(e){return d}}, set:(k,v)=>localStorage.setItem("rgpv_"+k,JSON.stringify(v))};
+function toast(m,ms=2600){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),ms)}
+function go(h){location.hash=h}
+
+/* theme */
+function applyTheme(){const d=LS.get("theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")==="dark";document.documentElement.classList.toggle("dark",d);$("#themeBtn").textContent=d?"☀️":"🌙"}
+function toggleTheme(){LS.set("theme",document.documentElement.classList.contains("dark")?"light":"dark");applyTheme()}
+applyTheme();
+
+/* ================= CONTENT ================= */
+async function loadContent(){
+  let codes=null;
+  try{const r=await fetch("content/index.json",{cache:"no-cache"}); if(r.ok){const j=await r.json(); codes=Array.isArray(j)?j:(j.subjects||j.codes||[]); codes=codes.map(c=>typeof c==="string"?c:c.code);}}catch(e){}
+  if(!codes||!codes.length) codes=DEFAULT_SUBJECTS.map(s=>s.code);
+  S.order=codes;
+  await Promise.all(codes.map(async c=>{
+    try{const r=await fetch("content/"+c+".json",{cache:"no-cache"}); if(!r.ok) throw 0; S.raw[c]=await r.json();}
+    catch(e){const d=DEFAULT_SUBJECTS.find(s=>s.code===c)||{code:c,name:c,icon:"📘"}; S.raw[c]={code:c,name:d.name,icon:d.icon,syllabus:[],units:[]}; S.missing[c]=true;}
+  }));
+  S.cache={};
+}
+/* merge JSON content with Firestore admin edits */
+function subj(code){
+  if(S.cache[code]) return S.cache[code];
+  const base=S.raw[code]; if(!base) return null;
+  const s=JSON.parse(JSON.stringify(base)); s.units=s.units||[]; s.syllabus=s.syllabus||[];
+  Object.entries(S.edits).forEach(([id,e])=>{
+    if(e.subject!==code) return;
+    let found=null,fu=null;
+    s.units.forEach(u=>(u.topics||[]).forEach((t,i)=>{if(t.id===id){found=t;fu=u}}));
+    if(found){
+      if(e.deleted){fu.topics=fu.topics.filter(t=>t.id!==id);return}
+      ["title","notes_html","tricks","solutions"].forEach(k=>{if(e[k]!==undefined&&e[k]!==null)found[k]=e[k]});
+      found._edited=true;
+    } else if(!e.deleted){
+      const un=Number(e.unit)||1; let u=s.units.find(x=>Number(x.unit)===un);
+      if(!u){u={unit:un,title:e.unitTitle||("Unit "+un),topics:[]};s.units.push(u);s.units.sort((a,b)=>a.unit-b.unit)}
+      u.topics=u.topics||[]; u.topics.push({id,title:e.title||"Untitled",notes_html:e.notes_html||"",tricks:e.tricks||[],solutions:e.solutions||[],_edited:true,_new:true});
+    }
+  });
+  return S.cache[code]=s;
+}
+function allTopics(){const out=[];S.order.forEach(c=>{const s=subj(c);(s.units||[]).forEach(u=>(u.topics||[]).forEach(t=>out.push({code:c,s,u,t})))});return out}
+function findTopic(id){return allTopics().find(x=>x.t.id===id)}
+function strip(h){const d=document.createElement("div");d.innerHTML=h||"";return d.textContent||""}
+
+/* ================= AUTH ================= */
+function initFirebase(){
+  if(!FIREBASE_CONFIG||!FIREBASE_CONFIG.apiKey||typeof firebase==="undefined"){S.authReady=true;return}
+  try{
+    firebase.initializeApp(FIREBASE_CONFIG); auth=firebase.auth(); db=firebase.firestore(); S.fbOk=true;
+    auth.onAuthStateChanged(async u=>{
+      S.user=u; S.isAdmin=!!(u&&u.emailVerified&&ADMIN_EMAILS.includes((u.email||"").toLowerCase()));
+      S.authReady=true;
+      if(u){ try{await db.collection("users").doc(u.uid).set({email:u.email,name:u.displayName||"",lastLogin:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}
+             await loadEdits(); }
+      else {S.edits={};S.cache={}}
+      render();
+    });
+  }catch(e){console.error(e);S.authReady=true}
+}
+async function loadEdits(){
+  try{const snap=await db.collection("edits").get(); S.edits={}; snap.forEach(d=>S.edits[d.id]=d.data()); S.cache={};}catch(e){console.warn("edits",e)}
+}
+function needLogin(what){
+  return `<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h2>Login zaroori hai</h2><p class="muted">${esc(what||"Notes aur Solutions")} dekhne ke liye apne email se login karein. Free hai!</p>
+  <div class="btns" style="justify-content:center"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Naya account banayein</a></div></div>`;
+}
+function authErr(e){const m={"auth/invalid-email":"Email galat hai.","auth/user-not-found":"Is email se koi account nahi mila.","auth/wrong-password":"Password galat hai.","auth/invalid-credential":"Email ya password galat hai.","auth/email-already-in-use":"Is email se account pehle se bana hai – Login karein.","auth/weak-password":"Password kam se kam 6 characters ka rakhein.","auth/too-many-requests":"Bahut zyada try – thodi der baad karein.","auth/network-request-failed":"Internet check karein."};return m[e.code]||e.message}
+async function doLogin(ev){ev.preventDefault();const f=ev.target;const b=f.querySelector("button");b.disabled=true;
+  try{await auth.signInWithEmailAndPassword(f.email.value.trim(),f.pw.value);toast("Welcome! ✅");go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
+async function doSignup(ev){ev.preventDefault();const f=ev.target;const b=f.querySelector("button");b.disabled=true;
+  try{const c=await auth.createUserWithEmailAndPassword(f.email.value.trim(),f.pw.value);
+    if(f.uname.value.trim()) await c.user.updateProfile({displayName:f.uname.value.trim()});
+    try{await db.collection("users").doc(c.user.uid).set({email:c.user.email,name:f.uname.value.trim(),college:f.college.value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}
+    try{await c.user.sendEmailVerification()}catch(e){}
+    toast("Account ban gaya! Verification email bheja gaya hai. ✅",4000);go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
+async function doForgot(ev){ev.preventDefault();const f=ev.target;
+  try{await auth.sendPasswordResetEmail(f.email.value.trim());toast("Password reset link email par bhej diya ✅ (Spam folder bhi dekhein)",5000);go("#/login")}catch(e){toast(authErr(e),4000)}}
+async function logout(){await auth.signOut();toast("Logout ho gaye");go("#/")}
+
+/* ================= LOCAL: bookmarks / last read ================= */
+const isBm=id=>LS.get("bm",[]).includes(id);
+function toggleBm(id){let b=LS.get("bm",[]);b=b.includes(id)?b.filter(x=>x!==id):[id,...b];LS.set("bm",b);toast(b.includes(id)?"Bookmark kiya ⭐":"Bookmark hataya");render()}
+function markRead(id){let r=LS.get("recent",[]).filter(x=>x!==id);r.unshift(id);LS.set("recent",r.slice(0,10));LS.set("last",id)}
+
+/* ================= VIEWS ================= */
+function setTitle(t){$("#hTitle").textContent=t}
+function crumb(parts){return `<div class="crumb">${parts.map((p,i)=>p[1]?`<a href="${p[1]}">${esc(p[0])}</a>`:`<span>${esc(p[0])}</span>`).join(" › ")}</div>`}
+function topicCount(s){return (s.units||[]).reduce((a,u)=>a+(u.topics||[]).length,0)}
+
+function vHome(){
+  setTitle("📚 RGPV Notes");
+  const last=LS.get("last",null), lt=last&&findTopic(last);
+  let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group A • Syllabus, Notes (diagrams ke saath), Solutions aur PDF – sab ek jagah, Hinglish mein.</p></div>`;
+  if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Wahi se padhein</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
+  h+=`<div class="grid">`+S.order.map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
+  h+=`<div class="grid">
+   <a class="tile" href="#/syllabus"><div class="e">📋</div><b>Syllabus</b><small>Unit-wise</small></a>
+   <a class="tile" href="#/solutions"><div class="e">✅</div><b>Solutions</b><small>Topic-wise Q&A</small></a>
+   <a class="tile" href="#/search"><div class="e">🔍</div><b>Search</b><small>Koi bhi topic dhoondhein</small></a>
+   <a class="tile" href="#/bookmarks"><div class="e">⭐</div><b>Bookmarks</b><small>${LS.get("bm",[]).length} saved</small></a></div>`;
+  if(!S.user&&S.fbOk) h+=`<div class="card"><b>🔒 Notes dekhne ke liye login karein</b><p class="muted small">Syllabus sabke liye khula hai. Notes, Solutions aur PDF ke liye free account banayein.</p><div class="btns"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Sign up</a></div></div>`;
+  return h;
+}
+
+function vSyllabus(code){
+  setTitle("📋 Syllabus");
+  if(!code) return `<h2>Syllabus</h2><p class="muted small">RGPV B.Tech 1st Year (Group A) – subject chunein</p>`+S.order.map(c=>{const s=subj(c);return `<a class="item" href="#/syllabus/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c}</small></div><div class="ar">›</div></a>`}).join("");
+  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  let h=crumb([["Syllabus","#/syllabus"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2>`;
+  if(!s.syllabus.length) return h+`<div class="empty">Syllabus jald upload hoga.</div>`;
+  h+=s.syllabus.map(u=>`<div class="card syl"><b>Unit ${u.unit}: ${esc(u.title)}</b><ol>${(u.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
+   ${S.user?`<div class="btns"><a class="btn sm sec" href="#/notes/${code}/${u.unit}">📁 Notes</a><a class="btn sm sec" href="#/solutions/${code}/${u.unit}">✅ Solutions</a></div>`:""}</div>`).join("");
+  return h;
+}
+
+function vNotes(code,unit,mode){
+  const isSol=mode==="sol", base=isSol?"#/solutions":"#/notes", label=isSol?"Solutions":"Notes";
+  setTitle(isSol?"✅ Solutions":"📁 Notes");
+  if(!S.user) {LS.set("after",location.hash);return needLogin(label)}
+  if(!code) return `<h2>${label}</h2><p class="muted small">📁 Subject folder › Unit folder › Topic file</p>`+S.order.map(c=>{const s=subj(c);return `<a class="item" href="${base}/${c}"><div class="ic">📁</div><div class="t"><b>${s.icon||""} ${esc(s.name)}</b><small>${c} • ${(s.units||[]).length} units • ${topicCount(s)} topics</small></div><div class="ar">›</div></a>`}).join("");
+  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  if(!unit){
+    let h=crumb([[label,base],[code]])+`<h2>📁 ${esc(s.name)}</h2>`;
+    if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfSubject('${code}')">⬇️ Poore subject ki PDF</button></div>`;
+    if(!(s.units||[]).length) return h+`<div class="empty">Is subject ke notes jald aa rahe hain.</div>`;
+    return h+s.units.map(u=>`<a class="item" href="${base}/${code}/${u.unit}"><div class="ic">📂</div><div class="t"><b>Unit ${u.unit}: ${esc(u.title)}</b><small>${(u.topics||[]).length} topics${isSol?" • "+(u.topics||[]).reduce((a,t)=>a+(t.solutions||[]).length,0)+" questions":""}</small></div><div class="ar">›</div></a>`).join("");
+  }
+  const u=(s.units||[]).find(x=>String(x.unit)===String(unit)); if(!u) return `<div class="empty">Unit nahi mila</div>`;
+  let h=crumb([[label,base],[code,base+"/"+code],["Unit "+u.unit]])+`<h2>📂 Unit ${u.unit}: ${esc(u.title)}</h2>`;
+  if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfUnit('${code}',${u.unit})">⬇️ Is unit ki PDF</button></div>`;
+  h+=(u.topics||[]).map((t,i)=>`<a class="item" href="${isSol?"#/soltopic/":"#/topic/"}${esc(t.id)}"><div class="ic">${isSol?"📝":"📄"}</div><div class="t"><b>${i+1}. ${esc(t.title)}</b><small>${isSol?(t.solutions||[]).length+" solved questions":"Notes"+((t.tricks||[]).length?" • "+t.tricks.length+" tricks":"")}${isBm(t.id)?" • ⭐":""}</small></div><div class="ar">›</div></a>`).join("")||`<div class="empty">Koi topic nahi</div>`;
+  return h;
+}
+
+function tricksHtml(t){return (t.tricks||[]).length?`<div class="tricks"><h4>💡 Tricks & Exam Tips</h4><ul>${t.tricks.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+function solHtml(t,open){return (t.solutions||[]).map((q,i)=>`<details class="qa"${open?" open":""}><summary>${esc(q.q)}</summary><div class="a notes">${q.a_html||""}</div></details>`).join("")}
+function neighbours(id){const all=allTopics();const i=all.findIndex(x=>x.t.id===id);return [all[i-1],all[i+1]]}
+
+function vTopic(id,mode){
+  const isSol=mode==="sol";
+  if(!S.user){LS.set("after",location.hash);return needLogin()}
+  const x=findTopic(id); if(!x) return `<div class="empty">Topic nahi mila</div>`;
+  const {code,s,u,t}=x; setTitle(t.title); markRead(id);
+  const [p,n]=neighbours(id);
+  let h=crumb([[isSol?"Solutions":"Notes",isSol?"#/solutions":"#/notes"],[code,(isSol?"#/solutions/":"#/notes/")+code],["Unit "+u.unit,(isSol?"#/solutions/":"#/notes/")+code+"/"+u.unit]]);
+  h+=`<div class="row"><h2 style="flex:1">${esc(t.title)}</h2><button class="star" onclick="toggleBm('${esc(id)}')" title="Bookmark">${isBm(id)?"★":"☆"}</button></div>`;
+  h+=`<div class="btns"><button class="btn sm" onclick="pdfTopic('${esc(id)}')">⬇️ PDF</button>${isSol?`<a class="btn sm sec" href="#/topic/${esc(id)}">📄 Notes dekhein</a>`:`<a class="btn sm sec" href="#/soltopic/${esc(id)}">✅ Solutions (${(t.solutions||[]).length})</a>`}${S.isAdmin?`<a class="btn sm sec" href="#/admin/edit/${esc(id)}">✏️ Edit</a>`:""}</div>`;
+  if(isSol) h+=(t.solutions||[]).length?solHtml(t,false):`<div class="empty">Is topic ke solutions jald aayenge.</div>`;
+  else h+=`<div class="card notes">${t.notes_html||'<p class="muted">Notes jald aayenge.</p>'}</div>`+tricksHtml(t);
+  const lk=isSol?"#/soltopic/":"#/topic/";
+  h+=`<div class="navrow">${p?`<a class="btn sec" href="${lk}${esc(p.t.id)}">‹ ${esc(p.t.title.slice(0,30))}</a>`:"<span></span>"}${n?`<a class="btn sec" style="justify-content:flex-end" href="${lk}${esc(n.t.id)}">${esc(n.t.title.slice(0,30))} ›</a>`:"<span></span>"}</div>`;
+  return h;
+}
+
+function vSearch(q){
+  setTitle("🔍 Search");
+  let h=`<input id="sq" type="search" placeholder="Topic, formula, question dhoondhein… (e.g. hardness, matrix, rectifier)" value="${esc(q||"")}" oninput="doSearch(this.value)" autofocus><div id="sres"></div>`;
+  setTimeout(()=>{doSearch(q||"");const i=$("#sq");if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},0);
+  return h;
+}
+let _sidx=null;
+function doSearch(q){
+  history.replaceState(null,"","#/search/"+encodeURIComponent(q));
+  const box=$("#sres"); if(!box) return; q=q.trim().toLowerCase();
+  if(q.length<2){box.innerHTML=`<p class="muted small">Kam se kam 2 letters likhein.</p>`;return}
+  if(!_sidx||_sidx.k!==Object.keys(S.edits).length+"|"+S.order.join()) _sidx={k:Object.keys(S.edits).length+"|"+S.order.join(),list:allTopics().map(x=>({...x,txt:(x.t.title+" "+strip(x.t.notes_html)+" "+(x.t.tricks||[]).join(" ")).toLowerCase(),qs:(x.t.solutions||[]).map(s=>s.q).join(" ").toLowerCase()}))};
+  const words=q.split(/\s+/);
+  const res=_sidx.list.map(x=>{let sc=0;words.forEach(w=>{if(x.t.title.toLowerCase().includes(w))sc+=10;if(x.txt.includes(w))sc+=2;if(x.qs.includes(w))sc+=3});return {x,sc,allw:words.every(w=>x.txt.includes(w)||x.qs.includes(w))}}).filter(r=>r.allw).sort((a,b)=>b.sc-a.sc).slice(0,40);
+  // syllabus hits
+  const syl=[];S.order.forEach(c=>(subj(c).syllabus||[]).forEach(u=>(u.topics||[]).forEach(t=>{if(words.every(w=>t.toLowerCase().includes(w)))syl.push({c,u,t})})));
+  box.innerHTML=(res.length?res.map(({x})=>{const txt=x.txt;const i=txt.indexOf(words[0]);const sn=i>=0?txt.slice(Math.max(0,i-40),i+80):"";return `<a class="item" href="#/topic/${esc(x.t.id)}"><div class="ic">📄</div><div class="t"><b>${esc(x.t.title)}</b><small>${x.code} • Unit ${x.u.unit} • …${esc(sn)}…</small></div></a>`}).join(""):"")
+   +(syl.length?`<p class="muted small" style="margin-top:14px">Syllabus mein:</p>`+syl.slice(0,15).map(r=>`<a class="item" href="#/syllabus/${r.c}"><div class="ic">📋</div><div class="t"><b>${esc(r.t)}</b><small>${r.c} • Unit ${r.u.unit}</small></div></a>`).join(""):"")
+   ||`<div class="empty">Kuch nahi mila 🤔</div>`;
+  if(!S.user&&res.length) box.insertAdjacentHTML("afterbegin",`<p class="small muted">🔒 Topic kholne ke liye login karna hoga.</p>`);
+}
+
+function vBookmarks(){
+  setTitle("⭐ Bookmarks");
+  const bm=LS.get("bm",[]).map(findTopic).filter(Boolean), rc=LS.get("recent",[]).map(findTopic).filter(Boolean);
+  const li=x=>`<a class="item" href="#/topic/${esc(x.t.id)}"><div class="ic">📄</div><div class="t"><b>${esc(x.t.title)}</b><small>${x.code} • Unit ${x.u.unit}</small></div><div class="ar">›</div></a>`;
+  return `<h2>⭐ Bookmarks</h2>${bm.length?bm.map(li).join(""):`<p class="muted small">Topic page par ☆ dabakar bookmark karein.</p>`}<h2 style="margin-top:20px">🕘 Recently read</h2>${rc.length?rc.map(li).join(""):`<p class="muted small">Abhi tak kuch nahi padha.</p>`}`;
+}
+
+function vLogin(kind){
+  setTitle("👤 Account");
+  if(!S.fbOk) return `<div class="card">Login abhi set up ho raha hai. Thodi der baad try karein.</div>`;
+  if(kind==="signup") return `<div class="card"><h2>Naya account</h2><form onsubmit="doSignup(event)"><label>Naam</label><input name="uname" required placeholder="Aapka naam"><label>College (optional)</label><input name="college" placeholder="College ka naam"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Pehle se account hai? <a href="#/login">Login</a></p></div>`;
+  if(kind==="forgot") return `<div class="card"><h2>Password bhool gaye?</h2><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;justify-content:center">Reset link bhejein</button></form><p class="small"><a href="#/login">← Login</a></p></div>`;
+  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Password bhool gaye?</a> • <a href="#/signup">Naya account banayein</a></p></div>`;
+}
+
+function vMe(){
+  setTitle("👤 Account");
+  if(!S.user) return vLogin("login");
+  const u=S.user;
+  return `<div class="card"><div style="font-size:36px">👤</div><b>${esc(u.displayName||"Student")}</b><div class="muted small">${esc(u.email)} ${u.emailVerified?"✅ verified":"• email verify nahi hua"}</div>
+   ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email bheja ✅')).catch(e=>toast(e.message))">Verification email dobara bhejein</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">Maine verify kar liya</button></div>`}
+   <div class="btns">${S.isAdmin?`<a class="btn" href="#/admin">🛠️ Admin Panel</a>`:""}<a class="btn sec" href="#/bookmarks">⭐ Bookmarks</a><button class="btn bad" onclick="logout()">Logout</button></div></div>
+   ${ADMIN_EMAILS.includes((u.email||"").toLowerCase())&&!u.emailVerified?`<div class="card small">Admin panel ke liye pehle email verify karein (inbox/spam mein link), phir “Maine verify kar liya” dabayein.</div>`:""}
+   <div class="card small muted">App: RGPV Notes v${APP_VERSION} • Mobile par “Add to Home screen” karke app ki tarah use karein.</div>`;
+}
+
+/* ================= ADMIN ================= */
+function vAdmin(sub,arg){
+  setTitle("🛠️ Admin");
+  if(!S.user) return needLogin("Admin panel");
+  if(!S.isAdmin) return `<div class="card">⛔ Ye section sirf admin ke liye hai.${ADMIN_EMAILS.includes((S.user.email||"").toLowerCase())?" Pehle Account tab se email verify karein.":""}</div>`;
+  if(sub==="users"){ setTimeout(loadUsers,0); return crumb([["Admin","#/admin"],["Users"]])+`<h2>👥 Registered users</h2><div id="ulist" class="muted">Loading…</div>`}
+  if(sub==="edit"||sub==="new") return adminEditor(sub,arg);
+  const ec=Object.keys(S.edits).length;
+  let h=`<h2>🛠️ Admin Panel</h2><div class="btns"><a class="btn" href="#/admin/users">👥 Users</a><a class="btn sec" href="#/admin/new">➕ Naya topic</a></div>
+  <p class="muted small">Edits Firestore mein save hote hain aur JSON content ke upar apply hote hain (${ec} edits). Edit karne ke liye topic chunein:</p>
+  <select onchange="go('#/admin/s/'+this.value)"><option value="">— Subject chunein —</option>${S.order.map(c=>`<option ${sub==="s"&&arg===c?"selected":""} value="${c}">${c} – ${esc(subj(c).name)}</option>`).join("")}</select>`;
+  if(sub==="s"&&arg){const s=subj(arg);
+    h+=(s.units||[]).map(u=>`<div class="card"><b>Unit ${u.unit}: ${esc(u.title)}</b>${(u.topics||[]).map(t=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span style="flex:1">${esc(t.title)} ${t._new?'<span class="pill">new</span>':t._edited?'<span class="pill">edited</span>':""}</span><a class="btn sm sec" href="#/admin/edit/${esc(t.id)}">✏️</a></div>`).join("")}<div class="btns"><a class="btn sm sec" href="#/admin/new/${arg}~${u.unit}">➕ Is unit mein topic</a></div></div>`).join("")||`<div class="empty">Abhi content nahi – “Naya topic” se add karein.</div>`;
+    const del=Object.entries(S.edits).filter(([id,e])=>e.subject===arg&&e.deleted);
+    if(del.length) h+=`<div class="card"><b>🗑️ Deleted topics</b>${del.map(([id,e])=>`<div class="row" style="padding:6px 0"><span style="flex:1">${esc(id)}</span><button class="btn sm sec" onclick="revertEdit('${esc(id)}')">Restore</button></div>`).join("")}</div>`;
+  }
+  return h;
+}
+async function loadUsers(){
+  const el=$("#ulist"); try{const snap=await db.collection("users").get(); const rows=[];snap.forEach(d=>rows.push(d.data()));
+    rows.sort((a,b)=>((b.createdAt&&b.createdAt.seconds)||0)-((a.createdAt&&a.createdAt.seconds)||0));
+    el.innerHTML=`<p>Total: <b>${rows.length}</b></p>`+rows.map(r=>`<div class="item"><div class="ic">👤</div><div class="t"><b>${esc(r.name||"—")}</b><small>${esc(r.email)}${r.college?" • "+esc(r.college):""}<br>Joined: ${r.createdAt?new Date(r.createdAt.seconds*1000).toLocaleDateString("en-IN"):"—"} • Last login: ${r.lastLogin?new Date(r.lastLogin.seconds*1000).toLocaleString("en-IN"):"—"}</small></div></div>`).join("");
+  }catch(e){el.textContent="Error: "+e.message}
+}
+function adminEditor(sub,arg){
+  let t,code,unit,isNew=sub==="new";
+  if(isNew){[code,unit]=(arg||"").split("~");code=code||S.order[0];unit=unit||1;t={id:"",title:"",notes_html:"",tricks:[],solutions:[]}}
+  else{const x=findTopic(arg); if(!x) return `<div class="empty">Topic nahi mila</div>`; t=x.t;code=x.code;unit=x.u.unit}
+  window._sols=JSON.parse(JSON.stringify(t.solutions||[]));
+  const h=crumb([["Admin","#/admin"],[code,"#/admin/s/"+code],[isNew?"Naya topic":"Edit"]])+`<h2>${isNew?"➕ Naya topic":"✏️ Edit topic"}</h2>
+  <div class="card"><form id="edf" onsubmit="saveEdit(event,${isNew})">
+   <input type="hidden" name="tid" value="${esc(t.id)}">
+   <div class="row"><div style="flex:1"><label>Subject</label><select name="subject" ${isNew?"":"disabled"}>${S.order.map(c=>`<option ${c===code?"selected":""}>${c}</option>`).join("")}</select></div>
+   <div style="width:110px"><label>Unit</label><input name="unit" type="number" min="1" max="10" value="${unit}" ${isNew?"":"disabled"}></div></div>
+   ${isNew?`<label>Unit title (agar naya unit ho)</label><input name="unitTitle" placeholder="optional">`:""}
+   <label>Topic title</label><input name="ttl" required value="${esc(t.title)}">
+   <label>Notes (HTML – &lt;h3&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;, inline &lt;svg&gt; diagram allowed)</label><textarea name="notes_html" style="min-height:220px">${esc(t.notes_html||"")}</textarea>
+   <button type="button" class="btn sm sec" onclick="prevNotes()">👁️ Preview</button><div id="pv" class="notes"></div>
+   <label style="display:block;margin-top:12px">Tricks (ek line = ek trick)</label><textarea name="tricks">${esc((t.tricks||[]).join("\n"))}</textarea>
+   <label>Solutions</label><div id="solbox"></div><button type="button" class="btn sm sec" onclick="addSol()">➕ Question add karein</button>
+   <div class="btns" style="margin-top:16px"><button class="btn">💾 Save</button>${isNew?"":`<button type="button" class="btn bad" onclick="deleteTopic('${esc(t.id)}','${code}',${unit})">🗑️ Delete topic</button>${S.edits[t.id]?`<button type="button" class="btn sec" onclick="revertEdit('${esc(t.id)}')">↩️ Original par wapas</button>`:""}`}</div>
+  </form></div>`;
+  setTimeout(drawSols,0); return h;
+}
+function drawSols(){const b=$("#solbox");if(!b)return;b.innerHTML=_sols.map((s,i)=>`<div class="qaedit"><label>Q${i+1}</label><input value="${esc(s.q)}" oninput="_sols[${i}].q=this.value"><label>Answer (HTML)</label><textarea oninput="_sols[${i}].a_html=this.value">${esc(s.a_html||"")}</textarea><button type="button" class="btn sm bad" onclick="_sols.splice(${i},1);drawSols()">Remove</button></div>`).join("")||`<p class="muted small">Koi question nahi.</p>`}
+function addSol(){_sols.push({q:"",a_html:""});drawSols()}
+function prevNotes(){$("#pv").innerHTML=`<div class="card">${$("#edf").notes_html.value}</div>`}
+async function saveEdit(ev,isNew){
+  ev.preventDefault();const f=ev.target;const b=f.querySelector("button.btn:not(.sec)");
+  let id=f.tid.value, code=f.subject.value, unit=Number(f.unit.value)||1;
+  if(isNew) id=code.toLowerCase().replace(/[^a-z0-9]/g,"")+"-u"+unit+"-x"+Date.now().toString(36);
+  const doc={subject:code,unit,title:f.ttl.value.trim(),notes_html:f.notes_html.value.replace(/<script[\s\S]*?<\/script>/gi,""),tricks:f.tricks.value.split("\n").map(s=>s.trim()).filter(Boolean),
+    solutions:_sols.filter(s=>s.q.trim()).map(s=>({q:s.q.trim(),a_html:s.a_html||""})),deleted:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),by:S.user.email};
+  if(isNew&&f.unitTitle&&f.unitTitle.value.trim()) doc.unitTitle=f.unitTitle.value.trim();
+  try{await db.collection("edits").doc(id).set(doc);await loadEdits();toast("Save ho gaya ✅");go("#/topic/"+id)}catch(e){toast("Error: "+e.message,5000)}
+}
+async function deleteTopic(id,code,unit){if(!confirm("Ye topic sabke liye chhup jayega. Pakka?"))return;
+  try{await db.collection("edits").doc(id).set({subject:code,unit,deleted:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),by:S.user.email});await loadEdits();toast("Delete ho gaya");go("#/admin/s/"+code)}catch(e){toast("Error: "+e.message,5000)}}
+async function revertEdit(id){if(!confirm("Is topic ke saare admin edits hata kar original (ya naya topic hai to poora hata) dein?"))return;
+  try{const c=(S.edits[id]||{}).subject;await db.collection("edits").doc(id).delete();await loadEdits();toast("Revert ho gaya");go("#/admin/s/"+(c||""))}catch(e){toast("Error: "+e.message,5000)}}
+
+/* ================= PDF ================= */
+let _h2p=null;
+function loadH2P(){return _h2p||(_h2p=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=res;s.onerror=()=>{_h2p=null;rej(new Error("PDF library load nahi hui – internet check karein"))};document.head.appendChild(s)}))}
+const PDF_CSS=`.pdfdoc{width:720px;background:#fff;color:#111;font-family:"Noto Sans","Noto Sans Devanagari",sans-serif;font-size:13.5px;line-height:1.55;padding:8px 18px}
+.pdfdoc h1{font-size:22px;color:#3b2fc9;margin:0 0 4px}.pdfdoc h2{font-size:18px;color:#3b2fc9;border-bottom:2px solid #3b2fc9;padding-bottom:4px;margin:10px 0}
+.pdfdoc h3{font-size:15.5px;color:#3b2fc9;margin:12px 0 4px}.pdfdoc .meta{color:#666;font-size:11px;margin-bottom:8px}
+.pdfdoc table{border-collapse:collapse;width:100%;margin:6px 0;font-size:12px}.pdfdoc td,.pdfdoc th{border:1px solid #bbb;padding:4px 6px;text-align:left}.pdfdoc th{background:#eceafe}
+.pdfdoc figure{margin:10px 0;text-align:center;border:1px solid #ddd;border-radius:8px;padding:6px}.pdfdoc figure img{max-width:100%}.pdfdoc figcaption{font-size:11px;color:#555}
+.pdfdoc .tricks{background:#fff8e1;border:1px dashed #f0b400;border-radius:8px;padding:6px 12px;margin:10px 0;color:#4a3b00}
+.pdfdoc .q{font-weight:700;margin:10px 0 2px}.pdfdoc .qa{border-left:3px solid #3b2fc9;padding:2px 10px;margin:8px 0}
+.pdfdoc .foot{color:#888;font-size:10px;text-align:center;margin-top:10px}`;
+function svgToImg(root){
+  root.querySelectorAll("svg").forEach(svg=>{
+    try{
+      const c=svg.cloneNode(true); c.setAttribute("xmlns","http://www.w3.org/2000/svg");
+      let vb=(c.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number), w=vb[2]||Number(c.getAttribute("width"))||300, h=vb[3]||Number(c.getAttribute("height"))||150;
+      const W=Math.min(640,Math.max(200,w)), H=Math.round(W*h/w);
+      c.setAttribute("width",W*2);c.setAttribute("height",H*2);
+      if(!c.style.background) c.style.background="#fff";
+      const img=new Image(); img.src="data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(c))));
+      img.style.width=W+"px"; img.style.height=H+"px"; img.style.maxWidth="100%";
+      svg.replaceWith(img);
+    }catch(e){console.warn(e)}
+  });
+}
+function topicPdfHtml(x,withHead){
+  const t=x.t;
+  return `${withHead?`<h1>${esc(t.title)}</h1><div class="meta">${esc(x.s.name)} (${x.code}) • Unit ${x.u.unit}: ${esc(x.u.title)}</div>`:`<h2>${esc(t.title)}</h2>`}
+   <div>${t.notes_html||""}</div>
+   ${(t.tricks||[]).length?`<div class="tricks"><b>💡 Tricks & Exam Tips</b><ul>${t.tricks.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div>`:""}
+   ${(t.solutions||[]).length?`<h3>✅ Solved Questions</h3>`+t.solutions.map((q,i)=>`<div class="qa"><div class="q">Q${i+1}. ${esc(q.q)}</div><div>${q.a_html||""}</div></div>`).join(""):""}`;
+}
+async function makePdf(fname,sections){ /* sections: array of html strings; each starts on a new page */
+  if(!S.user){go("#/login");return}
+  const ov=$("#overlay");ov.style.display="flex";$("#ovTxt").textContent="PDF ban raha hai… ("+sections.length+" part)";
+  try{
+    await loadH2P(); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    const holder=document.createElement("div"); holder.style.cssText="position:fixed;left:-10000px;top:0;";
+    holder.innerHTML=`<style>${PDF_CSS}</style>`; document.body.appendChild(holder);
+    const els=sections.map(html=>{const d=document.createElement("div");d.className="pdfdoc";d.innerHTML=html+`<div class="foot">RGPV Notes • lavlesh-vaishy.github.io/rgpv-notes</div>`;svgToImg(d);holder.appendChild(d);return d});
+    await Promise.all([...holder.querySelectorAll("img")].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+    const scale=sections.length>8?1.4:2;
+    const opt={margin:[10,8,12,8],filename:fname,image:{type:"jpeg",quality:0.9},html2canvas:{scale,useCORS:true,backgroundColor:"#ffffff",windowWidth:760},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["figure","tr",".q","img"]}};
+    let w=html2pdf().set(opt).from(els[0]).toPdf();
+    els.slice(1).forEach((el,i)=>{w=w.get("pdf").then(p=>{$("#ovTxt").textContent=`PDF ban raha hai… ${i+2}/${els.length}`;p.addPage()}).from(el).toContainer().toCanvas().toPdf()});
+    await w.save();
+    holder.remove(); toast("PDF download ho gayi ✅");
+  }catch(e){console.error(e);toast("PDF error: "+e.message,5000)}
+  ov.style.display="none";
+}
+function fn(s){return s.replace(/[^\w\-]+/g,"_").replace(/_+/g,"_").slice(0,60)+".pdf"}
+function pdfTopic(id){const x=findTopic(id);if(x)makePdf(fn(x.code+"_"+x.t.title),[topicPdfHtml(x,true)])}
+function pdfUnit(code,unit){const s=subj(code),u=s.units.find(v=>String(v.unit)===String(unit));if(!u||!(u.topics||[]).length)return toast("Is unit mein topic nahi");
+  const secs=u.topics.map((t,i)=>(i===0?`<h1>${esc(s.name)} (${code})</h1><div class="meta">Unit ${u.unit}: ${esc(u.title)} • ${u.topics.length} topics</div>`:"")+topicPdfHtml({s,u,t,code},false));
+  makePdf(fn(code+"_Unit"+u.unit+"_"+u.title),secs)}
+function pdfSubject(code){const s=subj(code);const secs=[];
+  const syl=(s.syllabus||[]).map(u=>`<h3>Unit ${u.unit}: ${esc(u.title)}</h3><ol>${(u.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`).join("");
+  secs.push(`<h1>${s.icon||""} ${esc(s.name)} (${code})</h1><div class="meta">RGPV B.Tech 1st Year • Complete Notes</div><h2>Syllabus</h2>${syl||"—"}`);
+  (s.units||[]).forEach(u=>(u.topics||[]).forEach((t,i)=>secs.push((i===0?`<h1>Unit ${u.unit}: ${esc(u.title)}</h1>`:"")+topicPdfHtml({s,u,t,code},false))));
+  if(secs.length<2)return toast("Is subject ke notes abhi nahi hain");
+  makePdf(fn(code+"_"+s.name+"_Complete"),secs)}
+
+/* ================= ROUTER ================= */
+function render(){
+  const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
+  let html;
+  if(!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r)) html=`<div class="empty">Loading…</div>`;
+  else switch(r){
+    case "syllabus": html=vSyllabus(a);break;
+    case "notes": html=vNotes(a,b,"notes");break;
+    case "solutions": html=vNotes(a,b,"sol");break;
+    case "topic": html=vTopic(a,"notes");break;
+    case "soltopic": html=vTopic(a,"sol");break;
+    case "search": html=vSearch(a||"");break;
+    case "bookmarks": html=vBookmarks();break;
+    case "login": html=S.user?vMe():vLogin("login");break;
+    case "signup": html=S.user?vMe():vLogin("signup");break;
+    case "forgot": html=vLogin("forgot");break;
+    case "me": html=vMe();break;
+    case "admin": html=vAdmin(a,b);break;
+    default: html=vHome();
+  }
+  $("#app").innerHTML=html;
+  const tab={syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
+  document.querySelectorAll("#tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
+  $("#backBtn").style.visibility=r?"visible":"hidden";
+}
+window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+
+(async()=>{
+  await loadContent();
+  initFirebase();
+  render();
+  if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
