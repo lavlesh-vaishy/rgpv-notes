@@ -1,5 +1,5 @@
 /* RGPV Notes service worker. Bump VERSION whenever content/*.json or index.html changes. */
-const VERSION = "rgpv-notes-v3";
+const VERSION = "rgpv-notes-v4";
 const CORE = ["./","./index.html","./manifest.json","./icons/icon-192.png","./icons/icon-512.png","./content/index.json"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
