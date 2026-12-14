@@ -117,7 +117,7 @@ const DEFAULT_SUBJECTS = [
 ];
 
 /* ================= STATE ================= */
-const S = {order:[], raw:{}, missing:{}, papers:[], edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}};
+const S = {order:[], raw:{}, missing:{}, pending:{}, contentReady:false, papers:[], edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}};
 let auth=null, db=null;
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -136,12 +136,15 @@ async function loadContent(){
   try{const r=await fetch("content/index.json",{cache:"no-cache"}); if(r.ok){const j=await r.json(); codes=Array.isArray(j)?j:(j.subjects||j.codes||[]); codes=codes.map(c=>typeof c==="string"?c:c.code);}}catch(e){}
   if(!codes||!codes.length) codes=DEFAULT_SUBJECTS.map(s=>s.code);
   S.order=codes;
+  /* show the app right away with subject names; full notes load in the background */
+  codes.forEach(c=>{if(!S.raw[c]){const d=DEFAULT_SUBJECTS.find(s=>s.code===c)||{code:c,name:c,icon:"📘"};S.raw[c]={code:c,name:d.name,icon:d.icon,syllabus:[],units:[]};S.pending[c]=true}});
+  S.cache={}; render();
   await Promise.all(codes.map(async c=>{
-    try{const r=await fetch("content/"+c+".json",{cache:"no-cache"}); if(!r.ok) throw 0; S.raw[c]=await r.json();}
-    catch(e){const d=DEFAULT_SUBJECTS.find(s=>s.code===c)||{code:c,name:c,icon:"📘"}; S.raw[c]={code:c,name:d.name,icon:d.icon,syllabus:[],units:[]}; S.missing[c]=true;}
+    try{const r=await fetch("content/"+c+".json",{cache:"no-cache"}); if(!r.ok) throw 0; S.raw[c]=await r.json(); delete S.pending[c];}
+    catch(e){const d=DEFAULT_SUBJECTS.find(s=>s.code===c)||{code:c,name:c,icon:"📘"}; S.raw[c]={code:c,name:d.name,icon:d.icon,syllabus:[],units:[]}; S.missing[c]=true; delete S.pending[c];}
   }));
   try{const r=await fetch("content/papers.json",{cache:"no-cache"}); if(r.ok) S.papers=await r.json();}catch(e){}
-  S.cache={};
+  S.cache={}; S.contentReady=true;
 }
 /* merge JSON content with Firestore admin edits */
 function subj(code){
@@ -218,7 +221,7 @@ function vHome(){
   const last=LS.get("last",null), lt=last&&findTopic(last);
   let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group A • Syllabus, Notes (diagrams ke saath), Solutions aur PDF – sab ek jagah, Hinglish mein.</p></div>`;
   if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Wahi se padhein</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
-  h+=`<div class="grid">`+S.order.map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
+  h+=`<div class="grid">`+S.order.map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"load ho raha hai…":S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
    <a class="tile" href="#/syllabus"><div class="e">📋</div><b>Syllabus</b><small>Unit-wise</small></a>
    <a class="tile" href="#/papers"><div class="e">📝</div><b>Previous Papers</b><small>2022 se ab tak • ${S.papers.length} PDF</small></a>
@@ -466,7 +469,7 @@ function pdfSubject(code){const s=subj(code);const secs=[];
 function render(){
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
   let html;
-  if(!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r)) html=`<div class="empty">Loading…</div>`;
+  if((!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r))||(!S.contentReady&&["syllabus","papers","notes","solutions","topic","soltopic","search","bookmarks","admin"].includes(r))) html=`<div class="empty">Loading…</div>`;
   else switch(r){
     case "syllabus": html=vSyllabus(a);break;
     case "papers": html=vPapers(a);break;
@@ -491,9 +494,10 @@ function render(){
 window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
 
 (async()=>{
-  await loadContent();
   initFirebase();
-  render();
+  await loadContent();
+  const h=location.hash.replace(/^#\/?/,"").split("/")[0];
+  if(!["login","signup","forgot","me"].includes(h)) render(); // don't wipe a half-filled form
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 })();
 </script>
