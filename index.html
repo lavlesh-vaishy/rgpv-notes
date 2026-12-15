@@ -220,6 +220,7 @@ function vHome(){
   setTitle("📚 RGPV Notes");
   const last=LS.get("last",null), lt=last&&findTopic(last);
   let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group A • Syllabus, Notes (diagrams ke saath), Solutions aur PDF – sab ek jagah, Hinglish mein.</p></div>`;
+  h+=examNotice();
   if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Wahi se padhein</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
   h+=`<div class="grid">`+S.order.map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"load ho raha hai…":S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
@@ -466,6 +467,8 @@ function pdfSubject(code){const s=subj(code);const secs=[];
   makePdf(fn(code+"_"+s.name+"_Complete"),secs)}
 
 /* ================= ROUTER ================= */
+function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20261223)return "";const late=d>20261216;
+  return `<div class="card" style="border-left:4px solid ${late?"var(--bad)":"var(--acc)"}"><b>📢 Exam form notice</b><p style="margin:6px 0">${late?"Bina late fee ki date nikal gayi. Late fee ke saath form <b>23 Dec 2026</b> tak bhar sakte hain.":"1st sem exam form bina late fee <b>16 Dec 2026</b> tak. Late fee ke saath 17–23 Dec 2026."}</p><a href="https://www.rgpv.ac.in/AboutRGTU/Examination.aspx" target="_blank" rel="noopener">RGPV exam form page ↗</a><div class="meta" style="font-size:12px;color:var(--mut)">RGPV academic calendar 2026-27 ke anusaar. Apne college se confirm karein.</div></div>`}
 function render(){
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
   let html;
