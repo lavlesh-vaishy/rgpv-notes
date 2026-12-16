@@ -73,9 +73,57 @@ html.dark .tricks{background:#2e2710;color:#ffe9a6;border-color:#8a6d00}
 .qaedit{border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:8px}
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:98;display:none;align-items:center;justify-content:center;color:#fff;font-weight:600;flex-direction:column;gap:8px}
 @media(min-width:760px){body{padding-bottom:20px;padding-top:0}nav.tabs{position:sticky;top:58px;bottom:auto;max-width:860px;margin:0 auto;border:1px solid var(--bd);border-radius:0 0 14px 14px}}
+
+/* === glass theme 2026-12 === */
+:root{--gl:rgba(255,255,255,.58);--gl2:rgba(255,255,255,.9);--glb:rgba(255,255,255,.5);--glsh:0 6px 22px rgba(40,30,140,.10);--blur:blur(14px) saturate(160%)}
+html.dark{--gl:rgba(26,29,45,.55);--gl2:rgba(24,27,38,.93);--glb:rgba(255,255,255,.10);--glsh:0 6px 22px rgba(0,0,0,.35)}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;background:
+ radial-gradient(40% 35% at 12% 8%,rgba(59,47,201,.30),transparent 70%),
+ radial-gradient(38% 32% at 92% 22%,rgba(106,63,214,.26),transparent 70%),
+ radial-gradient(36% 30% at 20% 78%,rgba(255,179,0,.18),transparent 70%),
+ radial-gradient(42% 36% at 85% 92%,rgba(59,47,201,.22),transparent 70%);filter:blur(10px)}
+html.dark body::before{opacity:.75}
+header{background:rgba(59,47,201,.74);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-bottom:1px solid rgba(255,255,255,.22);box-shadow:0 4px 18px rgba(30,20,120,.18)}
+html.dark header{background:rgba(38,32,110,.62)}
+header button{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.22)}
+nav.tabs{background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border-top:1px solid var(--glb);box-shadow:0 -4px 18px rgba(40,30,140,.08)}
+nav.tabs a.on span{filter:drop-shadow(0 2px 6px rgba(59,47,201,.35))}
+.card,.item,.tile,.qa,.qaedit{background:var(--gl);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--glb);box-shadow:var(--glsh)}
+.item:hover,.tile:hover{background:var(--gl2)}
+/* readability: long notes / answers stay nearly opaque */
+.card.notes,#pv.notes,.qa .a{background:var(--gl2);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.qa{background:var(--gl2)}
+.hero{box-shadow:0 8px 26px rgba(59,47,201,.28);border:1px solid rgba(255,255,255,.25)}
+input,textarea,select{background:var(--gl2)}
+.toast{background:rgba(25,25,35,.78);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid rgba(255,255,255,.18)}
+#overlay{background:rgba(15,12,50,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#overlay .glbox{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:20px 26px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+/* spinner (shared) */
+.spin{width:44px;height:44px;border-radius:50%;border:4px solid rgba(59,47,201,.18);border-top-color:var(--pr);animation:glspin .8s linear infinite}
+#overlay .spin{border-color:rgba(255,255,255,.3);border-top-color:#fff}
+.empty .spin{margin:0 auto 10px;width:34px;height:34px;border-width:3px}
+@keyframes glspin{to{transform:rotate(360deg)}}
+#app-loader{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(245,246,251,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:opacity .35s ease}
+html.dark #app-loader{background:rgba(15,17,23,.6)}
+#app-loader .ring{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-direction:column;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);box-shadow:0 10px 30px rgba(59,47,201,.2)}
+html.dark #app-loader .ring{background:rgba(30,32,50,.6);border-color:rgba(255,255,255,.12)}
+#app-loader .lt{position:absolute;margin-top:140px;font-size:13px;font-weight:600;color:var(--pr)}
+#app-loader.hide{opacity:0;pointer-events:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ :root{--gl:rgba(255,255,255,.94)} html.dark{--gl:rgba(26,29,39,.96)}
+ header{background:var(--pr)} html.dark header{background:#2a2470}
+ #app-loader{background:rgba(245,246,251,.96)} html.dark #app-loader{background:rgba(15,17,23,.96)}
+}
+@media (prefers-reduced-transparency:reduce){
+ :root{--gl:var(--card);--gl2:var(--card)} header{background:var(--pr)} body::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+/* === /glass theme === */
 </style>
 </head>
 <body>
+<div id="app-loader" role="status" aria-label="Loading"><div class="ring"><div class="spin"></div></div><div class="lt">RGPV Notes</div></div>
+<script>(function(){var d=false;function h(){if(d)return;d=true;var l=document.getElementById("app-loader");if(!l)return;l.classList.add("hide");setTimeout(function(){l.remove()},400)}window.addEventListener("load",h);setTimeout(h,2500)})();</script>
 <header>
   <button id="backBtn" title="Back" onclick="history.length>1?history.back():go('#/')">←</button>
   <h1 id="hTitle">📚 RGPV Notes</h1>
@@ -89,8 +137,8 @@ html.dark .tricks{background:#2e2710;color:#ffe9a6;border-color:#8a6d00}
   <a href="#/solutions" data-t="solutions"><span>✅</span>Solutions</a>
   <a href="#/me" data-t="me"><span>👤</span>Account</a>
 </nav>
-<main id="app"><div class="empty">Loading…</div></main>
-<div id="overlay"><div style="font-size:32px">⏳</div><div id="ovTxt">PDF ban raha hai…</div></div>
+<main id="app"><div class="empty"><div class="spin"></div>Loading…</div></main>
+<div id="overlay"><div class="glbox"><div class="spin"></div><div id="ovTxt">PDF ban raha hai…</div></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -472,7 +520,7 @@ function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1
 function render(){
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
   let html;
-  if((!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r))||(!S.contentReady&&["syllabus","papers","notes","solutions","topic","soltopic","search","bookmarks","admin"].includes(r))) html=`<div class="empty">Loading…</div>`;
+  if((!S.authReady&&["notes","solutions","topic","soltopic","admin","me"].includes(r))||(!S.contentReady&&["syllabus","papers","notes","solutions","topic","soltopic","search","bookmarks","admin"].includes(r))) html=`<div class="empty"><div class="spin"></div>Loading…</div>`;
   else switch(r){
     case "syllabus": html=vSyllabus(a);break;
     case "papers": html=vPapers(a);break;
@@ -490,7 +538,7 @@ function render(){
     default: html=vHome();
   }
   $("#app").innerHTML=html;
-  const tab={papers:"syllabus",syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
+  const tab={papers:"home",syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
   document.querySelectorAll("#tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
   $("#backBtn").style.visibility=r?"visible":"hidden";
 }
