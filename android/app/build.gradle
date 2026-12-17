@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+android {
+  namespace 'com.lavlesh.rgpvnotes'
+  compileSdk 36
+  defaultConfig {
+    applicationId 'com.lavlesh.rgpvnotes'
+    minSdk 24
+    targetSdk 36
+    // Bump both for every store update (versionCode must always increase).
+    versionCode 1
+    versionName '1.0'
+  }
+  signingConfigs {
+    release {
+      storeFile file('release.keystore')
+      storeType 'pkcs12'
+      storePassword System.getenv('KS_PASS')
+      keyAlias System.getenv('KEY_ALIAS')
+      keyPassword System.getenv('KEY_PASS')
+    }
+  }
+  buildTypes {
+    release {
+      debuggable false
+      minifyEnabled true
+      shrinkResources true
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+      signingConfig signingConfigs.release
+    }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  implementation 'androidx.core:core:1.13.1'
+  implementation 'androidx.webkit:webkit:1.12.1'
+}

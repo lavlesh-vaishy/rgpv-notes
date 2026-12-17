@@ -1,0 +1,56 @@
+name: Build Android app
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: android-build, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v3
+        with: { gradle-version: '8.11.1' }
+      - name: Restore signing key
+        env: { KEYSTORE_B64: '${{ secrets.KEYSTORE_B64 }}' }
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "KEYSTORE_B64 secret missing"; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > android/app/release.keystore
+      - name: Build signed APK + AAB
+        working-directory: android
+        env:
+          KS_PASS: '${{ secrets.KS_PASS }}'
+          KEY_PASS: '${{ secrets.KEY_PASS }}'
+          KEY_ALIAS: '${{ secrets.KEY_ALIAS }}'
+        run: gradle assembleRelease bundleRelease --no-daemon
+      - name: Remove key from runner
+        if: always()
+        run: rm -f android/app/release.keystore
+      - name: Verify signature
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          cp android/app/build/outputs/apk/release/app-release.apk rgpv-notes-v1.0.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab rgpv-notes-v1.0.aab
+          $BT/apksigner verify --verbose --print-certs rgpv-notes-v1.0.apk | tee apksigner.txt
+          $BT/aapt2 dump badging rgpv-notes-v1.0.apk | head -5 | tee -a apksigner.txt
+          sha256sum rgpv-notes-v1.0.apk rgpv-notes-v1.0.aab | tee SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rgpv-notes-android
+          path: |
+            rgpv-notes-v1.0.apk
+            rgpv-notes-v1.0.aab
+            SHA256SUMS.txt
+            apksigner.txt
+      - name: Publish release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          gh release delete android-v1.0 -y --cleanup-tag || true
+          gh release create android-v1.0 rgpv-notes-v1.0.apk rgpv-notes-v1.0.aab SHA256SUMS.txt \
+            --title "RGPV Notes Android v1.0" \
+            --notes "Release-signed build ${{ github.run_number }} (package com.lavlesh.rgpvnotes, versionCode 1). APK for PhonePe Indus Appstore / direct install; AAB for stores that take bundles."
