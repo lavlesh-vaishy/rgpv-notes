@@ -6,6 +6,12 @@
 <title>RGPV Notes – B.Tech 1st Year</title>
 <meta name="description" content="RGPV B.Tech 1st year Group A notes, syllabus, solutions aur PDF – Hinglish mein.">
 <meta name="theme-color" content="#3b2fc9">
+<link rel="canonical" href="https://lavlesh-vaishy.github.io/rgpv-notes/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RGPV Notes – B.Tech 1st Year">
+<meta property="og:description" content="RGPV B.Tech 1st year Group A notes, syllabus, solutions, previous papers aur PDF – Hinglish mein, free.">
+<meta property="og:url" content="https://lavlesh-vaishy.github.io/rgpv-notes/">
+<meta property="og:image" content="https://lavlesh-vaishy.github.io/rgpv-notes/icons/icon-512.png">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -252,6 +258,13 @@ async function doSignup(ev){ev.preventDefault();const f=ev.target;const b=f.quer
     toast("Account ban gaya! Verification email bheja gaya hai. ✅",4000);go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
 async function doForgot(ev){ev.preventDefault();const f=ev.target;
   try{await auth.sendPasswordResetEmail(f.email.value.trim());toast("Password reset link email par bhej diya ✅ (Spam folder bhi dekhein)",5000);go("#/login")}catch(e){toast(authErr(e),4000)}}
+const DEMO_EMAIL="demo.reviewer@rgpvnotes.app";
+async function deleteAccount(){const u=S.user;if(!u)return;
+  if((u.email||"").toLowerCase()===DEMO_EMAIL){toast("Demo account delete nahi ho sakta.",4000);return}
+  if(!confirm("Account hamesha ke liye delete ho jayega (email, naam, college). Pakka delete karein?"))return;
+  try{try{await db.collection("users").doc(u.uid).delete()}catch(e){}
+    await u.delete();toast("Account delete ho gaya ✅",4000);go("#/")}
+  catch(e){toast(e.code==="auth/requires-recent-login"?"Suraksha ke liye pehle Logout karke dobara Login karein, phir delete dabayein.":"Delete nahi hua: "+(e.message||e.code),6000)}}
 async function logout(){await auth.signOut();toast("Logout ho gaye");go("#/")}
 
 /* ================= LOCAL: bookmarks / last read ================= */
@@ -278,6 +291,7 @@ function vHome(){
    <a class="tile" href="#/search"><div class="e">🔍</div><b>Search</b><small>Koi bhi topic dhoondhein</small></a>
    <a class="tile" href="#/bookmarks"><div class="e">⭐</div><b>Bookmarks</b><small>${LS.get("bm",[]).length} saved</small></a></div>`;
   if(!S.user&&S.fbOk) h+=`<div class="card"><b>🔒 Notes dekhne ke liye login karein</b><p class="muted small">Syllabus sabke liye khula hai. Notes, Solutions aur PDF ke liye free account banayein.</p><div class="btns"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Sign up</a></div></div>`;
+  h+=`<p class="muted small" style="text-align:center;margin-top:14px"><a href="privacy.html">Privacy Policy</a></p>`;
   return h;
 }
 
@@ -377,7 +391,7 @@ function vLogin(kind){
   if(!S.fbOk) return `<div class="card">Login abhi set up ho raha hai. Thodi der baad try karein.</div>`;
   if(kind==="signup") return `<div class="card"><h2>Naya account</h2><form onsubmit="doSignup(event)"><label>Naam</label><input name="uname" required placeholder="Aapka naam"><label>College (optional)</label><input name="college" placeholder="College ka naam"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Pehle se account hai? <a href="#/login">Login</a></p></div>`;
   if(kind==="forgot") return `<div class="card"><h2>Password bhool gaye?</h2><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;justify-content:center">Reset link bhejein</button></form><p class="small"><a href="#/login">← Login</a></p></div>`;
-  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Password bhool gaye?</a> • <a href="#/signup">Naya account banayein</a></p></div>`;
+  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Password bhool gaye?</a> • <a href="#/signup">Naya account banayein</a></p><p class="small muted"><a href="privacy.html">Privacy Policy</a></p></div>`;
 }
 
 function vMe(){
@@ -388,6 +402,7 @@ function vMe(){
    ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email bheja ✅')).catch(e=>toast(e.message))">Verification email dobara bhejein</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">Maine verify kar liya</button></div>`}
    <div class="btns">${S.isAdmin?`<a class="btn" href="#/admin">🛠️ Admin Panel</a>`:""}<a class="btn sec" href="#/bookmarks">⭐ Bookmarks</a><button class="btn bad" onclick="logout()">Logout</button></div></div>
    ${ADMIN_EMAILS.includes((u.email||"").toLowerCase())&&!u.emailVerified?`<div class="card small">Admin panel ke liye pehle email verify karein (inbox/spam mein link), phir “Maine verify kar liya” dabayein.</div>`:""}
+   <div class="card small"><a href="privacy.html">🔐 Privacy Policy</a><div class="btns"><button class="btn sm bad" onclick="deleteAccount()">🗑️ Account delete karein</button></div><div class="muted">Account delete karne par aapka email, naam aur college hamesha ke liye hat jayega.</div></div>
    <div class="card small muted">App: RGPV Notes v${APP_VERSION} • Mobile par “Add to Home screen” karke app ki tarah use karein.</div>`;
 }
 
