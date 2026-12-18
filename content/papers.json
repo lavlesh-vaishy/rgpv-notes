@@ -64,6 +64,14 @@
 "source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-nov-2022.html"
 },
 {
+"code": "BT-101",
+"subject": "Engineering Chemistry",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-101/BT-101-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-jun-2022.html"
+},
+{
 "code": "BT-102",
 "subject": "Mathematics-I",
 "exam": "Jun 2026",
@@ -126,6 +134,14 @@
 "sort": 202211,
 "file": "papers/BT-102/BT-102-2022-NOV.pdf",
 "source": "https://www.rgpvonline.com/be/bt-102-mathematics-1-nov-2022.html"
+},
+{
+"code": "BT-102",
+"subject": "Mathematics-I",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-102/BT-102-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-102-mathematics-jun-2022.html"
 },
 {
 "code": "BT-103",
@@ -192,6 +208,14 @@
 "source": "https://www.rgpvonline.com/be/bt-103-english-for-communication-nov-2022.html"
 },
 {
+"code": "BT-103",
+"subject": "English for Communication",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-103/BT-103-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-103-english-for-communication-jun-2022.html"
+},
+{
 "code": "BT-104",
 "subject": "Basic Electrical & Electronics Engineering",
 "exam": "Jun 2026",
@@ -256,6 +280,14 @@
 "source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-nov-2022.html"
 },
 {
+"code": "BT-104",
+"subject": "Basic Electrical & Electronics Engineering",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-104/BT-104-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-jun-2022.html"
+},
+{
 "code": "BT-105",
 "subject": "Engineering Graphics",
 "exam": "Jun 2026",
@@ -318,5 +350,365 @@
 "sort": 202211,
 "file": "papers/BT-105/BT-105-2022-NOV.pdf",
 "source": "https://www.rgpvonline.com/be/bt-105-engineering-graphics-nov-2022.html"
+},
+{
+"code": "BT-105",
+"subject": "Engineering Graphics",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-105/BT-105-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-105-engineering-graphics-jun-2022.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Jun 2026",
+"sort": 202606,
+"file": "papers/BT-201/BT-201-2026-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2026.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Dec 2025",
+"sort": 202512,
+"file": "papers/BT-201/BT-201-2025-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-dec-2025.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Jun 2025",
+"sort": 202506,
+"file": "papers/BT-201/BT-201-2025-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2025.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Dec 2024",
+"sort": 202412,
+"file": "papers/BT-201/BT-201-2024-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-dec-2024.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Jun 2024",
+"sort": 202406,
+"file": "papers/BT-201/BT-201-2024-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2024.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Dec 2023",
+"sort": 202312,
+"file": "papers/BT-201/BT-201-2023-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-dec-2023.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Jun 2023",
+"sort": 202306,
+"file": "papers/BT-201/BT-201-2023-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2023.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Nov 2022",
+"sort": 202211,
+"file": "papers/BT-201/BT-201-2022-NOV.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-nov-2022.html"
+},
+{
+"code": "BT-201",
+"subject": "Engineering Physics",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-201/BT-201-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2022.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Jun 2026",
+"sort": 202606,
+"file": "papers/BT-202/BT-202-2026-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2026.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Dec 2025",
+"sort": 202512,
+"file": "papers/BT-202/BT-202-2025-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-dec-2025.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Jun 2025",
+"sort": 202506,
+"file": "papers/BT-202/BT-202-2025-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2025.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Dec 2024",
+"sort": 202412,
+"file": "papers/BT-202/BT-202-2024-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-dec-2024.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Jun 2024",
+"sort": 202406,
+"file": "papers/BT-202/BT-202-2024-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2024.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Dec 2023",
+"sort": 202312,
+"file": "papers/BT-202/BT-202-2023-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-dec-2023.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Jun 2023",
+"sort": 202306,
+"file": "papers/BT-202/BT-202-2023-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2023.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Nov 2022",
+"sort": 202211,
+"file": "papers/BT-202/BT-202-2022-NOV.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-nov-2022.html"
+},
+{
+"code": "BT-202",
+"subject": "Mathematics-II",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-202/BT-202-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2022.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Jun 2026",
+"sort": 202606,
+"file": "papers/BT-203/BT-203-2026-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2026.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Dec 2025",
+"sort": 202512,
+"file": "papers/BT-203/BT-203-2025-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-dec-2025.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Jun 2025",
+"sort": 202506,
+"file": "papers/BT-203/BT-203-2025-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2025.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Dec 2024",
+"sort": 202412,
+"file": "papers/BT-203/BT-203-2024-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-dec-2024.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Jun 2024",
+"sort": 202406,
+"file": "papers/BT-203/BT-203-2024-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2024.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Dec 2023",
+"sort": 202312,
+"file": "papers/BT-203/BT-203-2023-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-dec-2023.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Jun 2023",
+"sort": 202306,
+"file": "papers/BT-203/BT-203-2023-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2023.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Nov 2022",
+"sort": 202211,
+"file": "papers/BT-203/BT-203-2022-NOV.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-nov-2022.html"
+},
+{
+"code": "BT-203",
+"subject": "Basic Mechanical Engineering",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-203/BT-203-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2022.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Jun 2026",
+"sort": 202606,
+"file": "papers/BT-204/BT-204-2026-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-mechanics-jun-2026.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Jun 2025",
+"sort": 202506,
+"file": "papers/BT-204/BT-204-2025-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2025.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Dec 2024",
+"sort": 202412,
+"file": "papers/BT-204/BT-204-2024-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-dec-2024.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Jun 2024",
+"sort": 202406,
+"file": "papers/BT-204/BT-204-2024-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2024.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Dec 2023",
+"sort": 202312,
+"file": "papers/BT-204/BT-204-2023-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-dec-2023.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Jun 2023",
+"sort": 202306,
+"file": "papers/BT-204/BT-204-2023-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2023.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Nov 2022",
+"sort": 202211,
+"file": "papers/BT-204/BT-204-2022-NOV.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-nov-2022.html"
+},
+{
+"code": "BT-204",
+"subject": "Basic Civil Engineering & Engineering Mechanics",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-204/BT-204-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2022.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Jun 2026",
+"sort": 202606,
+"file": "papers/BT-205/BT-205-2026-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2026.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Dec 2025",
+"sort": 202512,
+"file": "papers/BT-205/BT-205-2025-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-dec-2025.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Jun 2025",
+"sort": 202506,
+"file": "papers/BT-205/BT-205-2025-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2025.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Dec 2024",
+"sort": 202412,
+"file": "papers/BT-205/BT-205-2024-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-dec-2024.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Jun 2024",
+"sort": 202406,
+"file": "papers/BT-205/BT-205-2024-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2024.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Dec 2023",
+"sort": 202312,
+"file": "papers/BT-205/BT-205-2023-DEC.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-dec-2023.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Jun 2023",
+"sort": 202306,
+"file": "papers/BT-205/BT-205-2023-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2023.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Nov 2022",
+"sort": 202211,
+"file": "papers/BT-205/BT-205-2022-NOV.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-nov-2022.html"
+},
+{
+"code": "BT-205",
+"subject": "Basic Computer Engineering",
+"exam": "Jun 2022",
+"sort": 202206,
+"file": "papers/BT-205/BT-205-2022-JUN.pdf",
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2022.html"
 }
 ]
