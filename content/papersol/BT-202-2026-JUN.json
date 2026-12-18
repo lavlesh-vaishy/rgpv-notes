@@ -1,0 +1,97 @@
+{
+ "code": "BT-202",
+ "exam": "Jun 2026",
+ "note": "Attempt any five questions. All questions carry equal marks.",
+ "questions": [
+  {
+   "no": "1(a)",
+   "q": "Solve (y²+xy)dx + x²dy = 0",
+   "marks": "7",
+   "a_html": "<p><b>Type:</b> Homogeneous differential equation (dono coefficients degree 2 ke hain).</p>\n<p>dy/dx = −(y² + xy)/x²</p>\n<p><b>Put</b> y = vx ⇒ dy/dx = v + x dv/dx</p>\n<p>v + x dv/dx = −(v² + v) ⇒ x dv/dx = −(v² + 2v) = −v(v+2)</p>\n<p>Variables separate karo: dv/[v(v+2)] = −dx/x</p>\n<p>Partial fractions: 1/[v(v+2)] = ½[1/v − 1/(v+2)]</p>\n<p>Integrate: ½[log v − log(v+2)] = −log x + log c</p>\n<p>⇒ log[v/(v+2)] = log(c²/x²) ⇒ v/(v+2) = C/x²</p>\n<p>v = y/x wapas rakho: (y/x)/((y+2x)/x) = y/(y+2x) = C/x²</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> x²y = C(y + 2x)  (equivalently y = 2Cx/(x² − C))</p>"
+  },
+  {
+   "no": "1(b)",
+   "q": "Solve dy/dx + y tan x = y² sec x",
+   "marks": "7",
+   "a_html": "<p><b>Type:</b> Bernoulli's equation (y² term, n = 2).</p>\n<p>Dono side y² se divide karo: y⁻² dy/dx + y⁻¹ tan x = sec x</p>\n<p><b>Put</b> z = y⁻¹ ⇒ dz/dx = −y⁻² dy/dx</p>\n<p>−dz/dx + z tan x = sec x ⇒ dz/dx − z tan x = −sec x  (linear in z)</p>\n<p><b>Integrating factor:</b> IF = e^(∫−tan x dx) = e^(log cos x) = cos x</p>\n<p><b>Solution:</b> z·cos x = ∫(−sec x)(cos x) dx + c = −x + c</p>\n<p>z = 1/y rakho: (cos x)/y = c − x</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> cos x = y(c − x), i.e. y = cos x/(c − x)</p>"
+  },
+  {
+   "no": "2(a)",
+   "q": "Solve dy/dx − y sin 2x = cot x",
+   "marks": "7",
+   "a_html": "<p><b>Type:</b> Linear differential equation dy/dx + Py = Q, jahan P = −sin 2x, Q = cot x.</p>\n<p><b>IF</b> = e^(∫P dx) = e^(∫−sin 2x dx) = e^(cos 2x /2)</p>\n<p><b>Solution:</b> y·e^(cos 2x/2) = ∫ cot x · e^(cos 2x/2) dx + c</p>\n<p><b>Note:</b> Printed form mein right side ka integral elementary functions mein nahi aata, isliye answer isi integral form mein likha jata hai. Yeh question shayad misprint hai; standard RGPV form hai <b>dy/dx + y cot x = sin 2x</b>, uska solution neeche hai:</p>\n<ol><li>P = cot x, Q = sin 2x ⇒ IF = e^(∫cot x dx) = e^(log sin x) = sin x</li>\n<li>y sin x = ∫ sin 2x · sin x dx + c = ∫ 2 sin²x cos x dx + c</li>\n<li>Put t = sin x: ∫2t² dt = (2/3)t³ = (2/3) sin³x</li></ol>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> As printed: y·e^(½cos 2x) = ∫cot x·e^(½cos 2x) dx + c. Intended form (dy/dx + y cot x = sin 2x): y sin x = (2/3) sin³x + c.</p>"
+  },
+  {
+   "no": "2(b)",
+   "q": "Solve (D² + 2)y = eˣ cos x",
+   "marks": "7",
+   "a_html": "<p><b>Auxiliary equation:</b> m² + 2 = 0 ⇒ m = ±i√2</p>\n<p><b>CF</b> = c₁ cos √2x + c₂ sin √2x</p>\n<p><b>PI</b> = [1/(D² + 2)] eˣ cos x. Shifting rule: eˣ ko bahar nikalo, D → D+1:</p>\n<p>PI = eˣ · 1/[(D+1)² + 2] cos x = eˣ · 1/(D² + 2D + 3) cos x</p>\n<p>D² = −1 rakho: = eˣ · 1/(2D + 2) cos x = (eˣ/2)·1/(D+1) cos x</p>\n<p>Numerator aur denominator ko (D−1) se multiply: = (eˣ/2)·(D−1)/(D²−1) cos x = (eˣ/2)·(D−1)cos x/(−2)</p>\n<p>= −(eˣ/4)(−sin x − cos x) = (eˣ/4)(sin x + cos x)</p>\n<p><b>Complete solution:</b> y = CF + PI</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = c₁ cos √2x + c₂ sin √2x + (eˣ/4)(sin x + cos x)</p>"
+  },
+  {
+   "no": "3(a)",
+   "q": "Apply the method of variation of parameters to solve: d²y/dx² + y = cosec x",
+   "marks": "7",
+   "a_html": "<p><b>Step 1 (CF):</b> m² + 1 = 0 ⇒ m = ±i. CF = c₁ cos x + c₂ sin x. So y₁ = cos x, y₂ = sin x.</p>\n<p><b>Step 2 (Wronskian):</b> W = y₁y₂′ − y₂y₁′ = cos x·cos x − sin x(−sin x) = 1</p>\n<p><b>Step 3 (PI):</b> R = cosec x. PI = −y₁∫(y₂R/W)dx + y₂∫(y₁R/W)dx</p>\n<ul><li>∫ y₂R/W dx = ∫ sin x·cosec x dx = ∫1 dx = x</li>\n<li>∫ y₁R/W dx = ∫ cos x·cosec x dx = ∫cot x dx = log sin x</li></ul>\n<p>PI = −x cos x + sin x · log sin x</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = c₁ cos x + c₂ sin x − x cos x + sin x · log(sin x)</p>"
+  },
+  {
+   "no": "3(b)",
+   "q": "Prove that: J<sub>½</sub>(x) = √(2/(πx)) sin x",
+   "marks": "7",
+   "a_html": "<p><b>Bessel function series:</b> Jₙ(x) = Σ (r=0 to ∞) (−1)ʳ (x/2)ⁿ⁺²ʳ / [r! Γ(n+r+1)]</p>\n<p>n = ½ rakhne par:</p>\n<p>J<sub>½</sub>(x) = (x/2)^½ [ 1/Γ(3/2) − (x/2)²/(1!·Γ(5/2)) + (x/2)⁴/(2!·Γ(7/2)) − … ]</p>\n<p><b>Gamma values:</b> Γ(½) = √π, Γ(3/2) = ½√π, Γ(5/2) = (3/2)(½)√π = (3/4)√π, Γ(7/2) = (5/2)(3/4)√π = (15/8)√π</p>\n<p>Substitute karne par:</p>\n<p>Ab har term ko simplify karte hain:</p>\n<ul><li>Term 1: 1/Γ(3/2) = 2/√π</li>\n<li>Term 2: (x²/4)/(1·(3/4)√π) = x²/(3√π) = (2/√π)·(x²/6) = (2/√π)·x²/3!</li>\n<li>Term 3: (x⁴/16)/(2·(15/8)√π) = x⁴/(60√π) = (2/√π)·x⁴/120 = (2/√π)·x⁴/5!</li></ul>\n<p>Isliye J<sub>½</sub>(x) = √(x/2)·(2/√π)·[1 − x²/3! + x⁴/5! − …] = √(x/2)·(2/√π)·(1/x)[x − x³/3! + x⁵/5! − …]</p>\n<p>= √(2x/π)·(1/x)·sin x = √(2/(πx)) · sin x</p><p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> J<sub>½</sub>(x) = √(2/(πx)) sin x. Hence proved.</p>"
+  },
+  {
+   "no": "4(a)",
+   "q": "Solve: (x+1)²y″ + (x+1)y′ + y = 2 sin(log(x+1))",
+   "marks": "7",
+   "a_html": "<p><b>Type:</b> Legendre's linear equation.</p>\n<p><b>Put</b> x + 1 = eᵗ ⇒ t = log(x+1), aur θ = d/dt. Then (x+1)y′ = θy, (x+1)²y″ = θ(θ−1)y.</p>\n<p>Equation: [θ(θ−1) + θ + 1]y = 2 sin t ⇒ (θ² + 1)y = 2 sin t</p>\n<p><b>CF:</b> m² + 1 = 0 ⇒ m = ±i ⇒ CF = c₁ cos t + c₂ sin t</p>\n<p><b>PI</b> = 2·[1/(θ²+1)] sin t. Yahan θ² = −1 karne par denominator 0 (case of failure), isliye formula: 1/(θ²+a²) sin at = −(t/2a) cos at</p>\n<p>PI = 2·(−t/2) cos t = −t cos t</p>\n<p>t = log(x+1) wapas rakho.</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = c₁ cos(log(x+1)) + c₂ sin(log(x+1)) − log(x+1)·cos(log(x+1))</p>"
+  },
+  {
+   "no": "4(b)",
+   "q": "Solve by Charpit's method: px + qy = pq",
+   "marks": "7",
+   "a_html": "<p>f(x, y, z, p, q) = px + qy − pq = 0</p>\n<p>f_x = p, f_y = q, f_z = 0, f_p = x − q, f_q = y − p</p>\n<p><b>Charpit's auxiliary equations:</b></p>\n<p>dp/(f_x + p f_z) = dq/(f_y + q f_z) = dz/(−p f_p − q f_q) = dx/(−f_p) = dy/(−f_q)</p>\n<p>Pehle do lo: dp/p = dq/q ⇒ log p = log q + log a ⇒ <b>p = aq</b></p>\n<p>Given equation mein rakho: aqx + qy = aq² ⇒ q = (ax + y)/a, p = ax + y</p>\n<p><b>dz = p dx + q dy</b> = (ax+y)dx + [(ax+y)/a]dy = (1/a)(ax+y)(a dx + dy)</p>\n<p>Let u = ax + y ⇒ du = a dx + dy ⇒ dz = (1/a)u du</p>\n<p>Integrate: z = u²/(2a) + b</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> Complete integral: 2az = (ax + y)² + b (a, b arbitrary constants)</p>"
+  },
+  {
+   "no": "5(a)",
+   "q": "Show that u = 2 log(x²+y²) is harmonic and find its harmonic conjugate.",
+   "marks": "7",
+   "a_html": "<p><b>Harmonic check:</b> u harmonic hai agar ∂²u/∂x² + ∂²u/∂y² = 0.</p>\n<p>u_x = 4x/(x²+y²), u_xx = 4[(x²+y²) − 2x²]/(x²+y²)² = 4(y² − x²)/(x²+y²)²</p>\n<p>u_y = 4y/(x²+y²), u_yy = 4(x² − y²)/(x²+y²)²</p>\n<p>u_xx + u_yy = 0 ⇒ <b>u harmonic hai</b> (origin ke alawa).</p>\n<p><b>Harmonic conjugate v</b> (C-R equations: v_x = −u_y, v_y = u_x):</p>\n<p>dv = v_x dx + v_y dy = [−4y dx + 4x dy]/(x²+y²) = 4·d(tan⁻¹(y/x))</p>\n<p>⇒ v = 4 tan⁻¹(y/x) + c</p>\n<p><b>Milne-Thomson check:</b> f′(z) = u_x − i u_y; y=0, x=z rakhne par f′(z) = 4/z ⇒ f(z) = 4 log z + c = 2 log(x²+y²) + 4i tan⁻¹(y/x) ✓</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> u is harmonic; v = 4 tan⁻¹(y/x) + c, and f(z) = 4 log z + c</p>"
+  },
+  {
+   "no": "5(b)",
+   "q": "Determine the value of p so that the function f(z) = ½ log(x²+y²) + i tan⁻¹(px/y) is analytic function.",
+   "marks": "7",
+   "a_html": "<p>u = ½ log(x²+y²), v = tan⁻¹(px/y)</p>\n<p>u_x = x/(x²+y²), u_y = y/(x²+y²)</p>\n<p>v_x = (p/y)/[1 + p²x²/y²] = py/(y² + p²x²)</p>\n<p>v_y = (−px/y²)/[1 + p²x²/y²] = −px/(y² + p²x²)</p>\n<p><b>C-R equation 1:</b> u_x = v_y ⇒ x/(x²+y²) = −px/(y² + p²x²). Yeh tabhi har x, y ke liye sahi hoga jab p² = 1 aur −p = 1, i.e. <b>p = −1</b>.</p>\n<p><b>C-R equation 2:</b> u_y = −v_x ⇒ y/(x²+y²) = −py/(y² + p²x²) ⇒ p = −1 se bhi satisfy hota hai ✓</p>\n<p>p = −1 par f(z) = ½ log(x²+y²) + i tan⁻¹(y/x) − iπ/2 (kyunki tan⁻¹(−x/y) = tan⁻¹(y/x) − π/2), i.e. f(z) = log z + const, jo analytic hai.</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> p = −1</p>"
+  },
+  {
+   "no": "6(a)",
+   "q": "Evaluate ∮_C log z/(z−1)³ dz where C: |z−1| = ½ using Cauchy's integral theorem.",
+   "marks": "7",
+   "a_html": "<p><b>Cauchy's integral formula (derivative form):</b> ∮_C f(z)/(z−a)ⁿ⁺¹ dz = (2πi/n!) f⁽ⁿ⁾(a)</p>\n<p>Yahan f(z) = log z, a = 1, n + 1 = 3 ⇒ n = 2.</p>\n<p>C: |z−1| = ½ circle centre 1, radius ½. Iske andar z = 0 nahi aata (distance 1 > ½), isliye log z C ke andar aur upar analytic hai. Singular point z = 1 andar hai.</p>\n<p>f′(z) = 1/z, f″(z) = −1/z² ⇒ f″(1) = −1</p>\n<p>∮ = (2πi/2!)·f″(1) = πi·(−1) = −πi</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∮_C log z/(z−1)³ dz = −πi</p>"
+  },
+  {
+   "no": "6(b)",
+   "q": "Find poles and residues at each pole of f(z) = 1/[(z+1)(z+2)]",
+   "marks": "7",
+   "a_html": "<p><b>Poles:</b> Denominator = 0 ⇒ z = −1 aur z = −2. Dono <b>simple poles</b> (order 1) hain.</p>\n<p><b>Residue at simple pole z = a:</b> Res = lim(z→a) (z − a) f(z)</p>\n<ul><li>z = −1: Res = lim(z→−1) (z+1)/[(z+1)(z+2)] = 1/(−1+2) = <b>1</b></li>\n<li>z = −2: Res = lim(z→−2) (z+2)/[(z+1)(z+2)] = 1/(−2+1) = <b>−1</b></li></ul>\n<p><b>Check:</b> Partial fractions 1/[(z+1)(z+2)] = 1/(z+1) − 1/(z+2) ⇒ coefficients 1 and −1 ✓</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> Simple poles at z = −1 (residue 1) and z = −2 (residue −1)</p>"
+  },
+  {
+   "no": "7(a)",
+   "q": "If f̄ = grad(x³ + y³ + z³ − 3xyz) then find div(f̄) and curl(f̄).",
+   "marks": "7",
+   "a_html": "<p>φ = x³ + y³ + z³ − 3xyz</p>\n<p>f̄ = ∇φ = (3x² − 3yz) î + (3y² − 3zx) ĵ + (3z² − 3xy) k̂</p>\n<p><b>Divergence:</b> div f̄ = ∂/∂x(3x² − 3yz) + ∂/∂y(3y² − 3zx) + ∂/∂z(3z² − 3xy) = 6x + 6y + 6z</p>\n<p><b>Curl:</b> curl f̄ = | î ĵ k̂ ; ∂/∂x ∂/∂y ∂/∂z ; 3x²−3yz  3y²−3zx  3z²−3xy |</p>\n<ul><li>î: ∂/∂y(3z²−3xy) − ∂/∂z(3y²−3zx) = −3x − (−3x) = 0</li>\n<li>ĵ: −[∂/∂x(3z²−3xy) − ∂/∂z(3x²−3yz)] = −[−3y + 3y] = 0</li>\n<li>k̂: ∂/∂x(3y²−3zx) − ∂/∂y(3x²−3yz) = −3z + 3z = 0</li></ul>\n<p>(General result: curl(grad φ) = 0 hamesha, isliye f̄ irrotational hai.)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> div f̄ = 6(x + y + z); curl f̄ = 0̄</p>"
+  },
+  {
+   "no": "7(b)",
+   "q": "Find the directional derivative of xyz² + xz at (1,1,1) in direction of the normal to the surface 3xy² + y = z at (0,1,1).",
+   "marks": "7",
+   "a_html": "<p>φ = xyz² + xz</p>\n<p>∇φ = (yz² + z) î + (xz²) ĵ + (2xyz + x) k̂</p>\n<p>At (1,1,1): ∇φ = 2î + ĵ + 3k̂</p>\n<p><b>Normal to surface:</b> g = 3xy² + y − z = 0 ⇒ ∇g = 3y² î + (6xy + 1) ĵ − k̂</p>\n<p>At (0,1,1): ∇g = 3î + ĵ − k̂, |∇g| = √(9+1+1) = √11</p>\n<p>Unit normal n̂ = (3î + ĵ − k̂)/√11</p>\n<p><b>Directional derivative</b> = ∇φ · n̂ = (2·3 + 1·1 + 3·(−1))/√11 = 4/√11</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> Directional derivative = 4/√11 ≈ 1.206</p>"
+  },
+  {
+   "no": "8",
+   "q": "Verify Gauss divergence theorem for F̄ = (x³ − yz) î − 2x²y ĵ + z k̂ taken over the surface of the cube bounded by x = y = z = a and coordinate planes.",
+   "marks": "14",
+   "a_html": "<p><b>Gauss divergence theorem:</b> ∬_S F̄·n̂ dS = ∭_V div F̄ dV</p><svg viewBox='0 0 220 170' width='100%' style='max-width:480px;background:#fff'><polygon points='40,60 140,60 140,160 40,160' fill='none' stroke='#000'/><polygon points='40,60 90,20 190,20 140,60' fill='none' stroke='#000'/><polygon points='140,60 190,20 190,120 140,160' fill='none' stroke='#000'/><line x1='40' y1='160' x2='90' y2='120' stroke='#999' stroke-dasharray='4'/><line x1='90' y1='120' x2='190' y2='120' stroke='#999' stroke-dasharray='4'/><line x1='90' y1='120' x2='90' y2='20' stroke='#999' stroke-dasharray='4'/><text x='150' y='168' font-size='11'>x</text><text x='196' y='118' font-size='11'>y</text><text x='30' y='55' font-size='11'>z</text><text x='78' y='135' font-size='11'>O</text></svg>\n<h4>Volume integral (RHS)</h4>\n<p>div F̄ = ∂/∂x(x³ − yz) + ∂/∂y(−2x²y) + ∂/∂z(z) = 3x² − 2x² + 1 = x² + 1</p>\n<p>∭ (x² + 1) dx dy dz (0 se a tak) = a²·(a³/3) + a³ = a⁵/3 + a³</p>\n<h4>Surface integral (LHS) — 6 faces</h4>\n<table border=\"1\" cellpadding=\"4\" style=\"border-collapse:collapse\"><tr><th>Face</th><th>n̂</th><th>F̄·n̂</th><th>∬ F̄·n̂ dS</th></tr>\n<tr><td>x = a (S₁)</td><td>î</td><td>a³ − yz</td><td>∫₀ᵃ∫₀ᵃ (a³ − yz) dy dz = a⁵ − a⁴/4</td></tr>\n<tr><td>x = 0 (S₂)</td><td>−î</td><td>yz</td><td>a⁴/4</td></tr>\n<tr><td>y = a (S₃)</td><td>ĵ</td><td>−2ax²</td><td>−2a·(a³/3)·a = −2a⁵/3</td></tr>\n<tr><td>y = 0 (S₄)</td><td>−ĵ</td><td>0</td><td>0</td></tr>\n<tr><td>z = a (S₅)</td><td>k̂</td><td>a</td><td>a·a² = a³</td></tr>\n<tr><td>z = 0 (S₆)</td><td>−k̂</td><td>0</td><td>0</td></tr></table>\n<p>Total = a⁵ − a⁴/4 + a⁴/4 − 2a⁵/3 + 0 + a³ + 0 = a⁵/3 + a³</p>\n<p>LHS = RHS = a⁵/3 + a³, isliye Gauss divergence theorem verify ho gaya.</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∬ F̄·n̂ dS = ∭ div F̄ dV = a⁵/3 + a³ — theorem verified.</p>"
+  }
+ ]
+}

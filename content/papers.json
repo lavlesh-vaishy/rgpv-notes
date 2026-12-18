@@ -374,7 +374,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-201/BT-201-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-201",
@@ -438,7 +439,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-202/BT-202-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-202",
@@ -446,7 +448,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-202/BT-202-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-202",
@@ -510,7 +513,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-203/BT-203-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-203",
@@ -582,7 +586,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-204/BT-204-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-mechanics-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-mechanics-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-204",
@@ -646,7 +651,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-205/BT-205-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-205",

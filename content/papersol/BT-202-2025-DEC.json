@@ -1,0 +1,103 @@
+{
+ "code": "BT-202",
+ "exam": "Dec 2025",
+ "note": "Attempt any five questions. All questions carry equal marks.",
+ "questions": [
+  {
+   "no": "1(a)",
+   "q": "Solve (1+y²)dx = (tan⁻¹y − x)dy",
+   "marks": "7",
+   "a_html": "<p>Equation ko x ke liye linear banao (y independent variable):</p>\n<p>dx/dy = (tan⁻¹y − x)/(1+y²) ⇒ dx/dy + x/(1+y²) = tan⁻¹y/(1+y²)</p>\n<p>Form dx/dy + Px = Q, P = 1/(1+y²), Q = tan⁻¹y/(1+y²)</p>\n<p><b>IF</b> = e^(∫dy/(1+y²)) = e^(tan⁻¹y)</p>\n<p><b>Solution:</b> x·e^(tan⁻¹y) = ∫ [tan⁻¹y/(1+y²)]·e^(tan⁻¹y) dy + c</p>\n<p>Put t = tan⁻¹y ⇒ dt = dy/(1+y²): ∫ t eᵗ dt = t eᵗ − eᵗ = (t − 1)eᵗ</p>\n<p>x·e^(tan⁻¹y) = (tan⁻¹y − 1)e^(tan⁻¹y) + c</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> x = tan⁻¹y − 1 + c·e^(−tan⁻¹y)</p>"
+  },
+  {
+   "no": "1(b)",
+   "q": "Solve the simultaneous differential equations: d²x/dt² − 4 dx/dt + 4x = y and d²y/dt² + 4 dy/dt + 4y = 25x + 16eᵗ.",
+   "marks": "7",
+   "a_html": "<p>D = d/dt likho:</p>\n<p>(D − 2)²x − y = 0 …(1)</p>\n<p>−25x + (D + 2)²y = 16eᵗ …(2)</p>\n<p><b>Eliminate y:</b> (1) se y = (D−2)²x. (2) mein rakho:</p>\n<p>(D+2)²(D−2)²x − 25x = 16eᵗ ⇒ [(D² − 4)² − 25]x = 16eᵗ ⇒ (D² − 9)(D² + 1)x = 16eᵗ</p>\n<p><b>CF:</b> roots D = ±3, ±i ⇒ CF = c₁e^{3t} + c₂e^{−3t} + c₃ cos t + c₄ sin t</p>\n<p><b>PI</b> = 16eᵗ/[(1 − 9)(1 + 1)] = 16eᵗ/(−16) = −eᵗ</p>\n<p>x = c₁e^{3t} + c₂e^{−3t} + c₃ cos t + c₄ sin t − eᵗ</p>\n<p><b>Now y = (D−2)²x = (D² − 4D + 4)x:</b></p>\n<ul><li>e^{3t}: (3−2)² = 1 ⇒ c₁e^{3t}</li><li>e^{−3t}: (−3−2)² = 25 ⇒ 25c₂e^{−3t}</li>\n<li>cos t, sin t: D² = −1 ⇒ (3 − 4D)(c₃ cos t + c₄ sin t) = (3c₃ − 4c₄)cos t + (4c₃ + 3c₄)sin t</li>\n<li>−eᵗ: (1−2)²(−eᵗ) = −eᵗ</li></ul>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> x = c₁e^{3t} + c₂e^{−3t} + c₃cos t + c₄sin t − eᵗ;  y = c₁e^{3t} + 25c₂e^{−3t} + (3c₃ − 4c₄)cos t + (4c₃ + 3c₄)sin t − eᵗ</p>"
+  },
+  {
+   "no": "2(a)",
+   "q": "Find the series solution of xy″ + y′ + xy = 0 about x = 0 by the Frobenius method.",
+   "marks": "7",
+   "a_html": "<p>Yeh Bessel's equation of order zero hai. x = 0 regular singular point hai.</p>\n<p><b>Assume</b> y = Σ aᵣ x^{m+r} (a₀ ≠ 0). Then y′ = Σ (m+r)aᵣx^{m+r−1}, y″ = Σ (m+r)(m+r−1)aᵣx^{m+r−2}</p>\n<p>Substitute: Σ (m+r)² aᵣ x^{m+r−1} + Σ aᵣ x^{m+r+1} = 0</p>\n<ol><li><b>Indicial equation</b> (lowest power x^{m−1}): m² a₀ = 0 ⇒ <b>m = 0, 0</b> (equal roots)</li>\n<li>x^m ka coefficient: (m+1)² a₁ = 0 ⇒ a₁ = 0 ⇒ a₃ = a₅ = … = 0</li>\n<li><b>Recurrence:</b> (m+r+2)² a_{r+2} + aᵣ = 0 ⇒ a_{r+2} = −aᵣ/(m+r+2)²</li></ol>\n<p>Isliye y = a₀ x^m [1 − x²/(m+2)² + x⁴/((m+2)²(m+4)²) − x⁶/((m+2)²(m+4)²(m+6)²) + …]</p>\n<p><b>First solution</b> (m = 0): y₁ = a₀[1 − x²/2² + x⁴/(2²·4²) − x⁶/(2²·4²·6²) + …] = a₀ J₀(x)</p>\n<p>J₀(x) = Σ (−1)ʳ x^{2r}/[2^{2r}(r!)²] = 1 − x²/4 + x⁴/64 − x⁶/2304 + …</p>\n<p><b>Second solution</b> (equal roots ⇒ y₂ = (∂y/∂m) at m = 0):</p>\n<p>∂y/∂m = y log x + a₀ x^m·∂/∂m[ … ]. m = 0 par differentiate karne par:</p>\n<p>y₂ = J₀(x) log x + x²/2² − (x⁴/(2²·4²))(1 + ½) + (x⁶/(2²·4²·6²))(1 + ½ + ⅓) − …</p>\n<p>= J₀(x) log x + x²/4 − 3x⁴/128 + 11x⁶/13824 − …</p><p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = A·J₀(x) + B·[J₀(x) log x + x²/4 − 3x⁴/128 + 11x⁶/13824 − …], where J₀(x) = 1 − x²/4 + x⁴/64 − x⁶/2304 + …</p>"
+  },
+  {
+   "no": "2(b)",
+   "q": "Apply the method of variation of parameters to solve the ordinary differential equation: d²y/dx² + y = tan x",
+   "marks": "7",
+   "a_html": "<p><b>CF:</b> m² + 1 = 0 ⇒ m = ±i ⇒ CF = c₁ cos x + c₂ sin x; y₁ = cos x, y₂ = sin x</p>\n<p><b>Wronskian</b> W = y₁y₂′ − y₂y₁′ = cos²x + sin²x = 1</p>\n<p>PI = −y₁∫(y₂R/W)dx + y₂∫(y₁R/W)dx, R = tan x</p>\n<ul><li>∫ sin x tan x dx = ∫ sin²x/cos x dx = ∫(sec x − cos x)dx = log(sec x + tan x) − sin x</li>\n<li>∫ cos x tan x dx = ∫ sin x dx = −cos x</li></ul>\n<p>PI = −cos x[log(sec x + tan x) − sin x] + sin x(−cos x) = −cos x·log(sec x + tan x)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = c₁ cos x + c₂ sin x − cos x·log(sec x + tan x)</p>"
+  },
+  {
+   "no": "3(a)",
+   "q": "Solve (D² − 2DD′ + D′²)z = e^{x+2y} + x²",
+   "marks": "7",
+   "a_html": "<p><b>Auxiliary equation</b> (D = m, D′ = 1): m² − 2m + 1 = 0 ⇒ m = 1, 1 (repeated)</p>\n<p><b>CF</b> = f₁(y + x) + x f₂(y + x)</p>\n<p><b>PI₁</b> = e^{x+2y}/(D − D′)². D = 1, D′ = 2: (1 − 2)² = 1 ⇒ PI₁ = e^{x+2y}</p>\n<p><b>PI₂</b> = x²/(D − D′)² = (1/D²)(1 − D′/D)⁻² x² = (1/D²)[1 + 2D′/D + 3D′²/D² + …]x²</p>\n<p>D′x² = 0 (x² mein y nahi), isliye PI₂ = (1/D²)x² = x⁴/12</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> z = f₁(y + x) + x f₂(y + x) + e^{x+2y} + x⁴/12</p>"
+  },
+  {
+   "no": "3(b)",
+   "q": "Find a complete integral of px + qy = pq",
+   "marks": "7",
+   "a_html": "<p>f(x, y, z, p, q) = px + qy − pq = 0</p>\n<p>f_x = p, f_y = q, f_z = 0, f_p = x − q, f_q = y − p</p>\n<p><b>Charpit's auxiliary equations:</b></p>\n<p>dp/(f_x + p f_z) = dq/(f_y + q f_z) = dz/(−p f_p − q f_q) = dx/(−f_p) = dy/(−f_q)</p>\n<p>Pehle do lo: dp/p = dq/q ⇒ log p = log q + log a ⇒ <b>p = aq</b></p>\n<p>Given equation mein rakho: aqx + qy = aq² ⇒ q = (ax + y)/a, p = ax + y</p>\n<p><b>dz = p dx + q dy</b> = (ax+y)dx + [(ax+y)/a]dy = (1/a)(ax+y)(a dx + dy)</p>\n<p>Let u = ax + y ⇒ du = a dx + dy ⇒ dz = (1/a)u du</p>\n<p>Integrate: z = u²/(2a) + b</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> Complete integral: 2az = (ax + y)² + b (a, b arbitrary constants)</p>"
+  },
+  {
+   "no": "4(a)",
+   "q": "Show that the function u = eˣ(x cos y − y sin y) is a harmonic function. Find the conjugate function v.",
+   "marks": "7",
+   "a_html": "<p>u_x = eˣ(x cos y − y sin y + cos y)</p>\n<p>u_xx = eˣ(x cos y − y sin y + 2 cos y)</p>\n<p>u_y = eˣ(−x sin y − sin y − y cos y)</p>\n<p>u_yy = eˣ(−x cos y − 2 cos y + y sin y)</p>\n<p>u_xx + u_yy = 0 ⇒ <b>u harmonic hai</b>.</p>\n<p><b>Milne-Thomson method:</b> f′(z) = u_x − i u_y. Put x = z, y = 0:</p>\n<p>u_x(z,0) = eᶻ(z + 1), u_y(z,0) = 0 ⇒ f′(z) = (z + 1)eᶻ</p>\n<p>f(z) = ∫(z+1)eᶻ dz = z eᶻ + c</p>\n<p>z eᶻ = (x + iy)eˣ(cos y + i sin y) = eˣ(x cos y − y sin y) + i eˣ(x sin y + y cos y)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> v = eˣ(x sin y + y cos y) + c; f(z) = z eᶻ + c</p>"
+  },
+  {
+   "no": "4(b)",
+   "q": "Evaluate ∮_C eᶻ/[(z−1)(z−4)] dz where C is the circle |z| = 2 by using Cauchy's Integral Formula.",
+   "marks": "7",
+   "a_html": "<p>Singular points: z = 1 (|1| &lt; 2, andar) aur z = 4 (|4| &gt; 2, bahar).</p>\n<p>Likho: eᶻ/[(z−1)(z−4)] = f(z)/(z − 1), jahan f(z) = eᶻ/(z − 4) — C ke andar analytic.</p>\n<p><b>Cauchy's integral formula:</b> ∮ f(z)/(z − a) dz = 2πi f(a)</p>\n<p>= 2πi · e¹/(1 − 4) = −2πie/3</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∮ = −(2πi e)/3</p>"
+  },
+  {
+   "no": "5(a)",
+   "q": "Find the directional derivative of f(x,y,z) = 2x² + 3y² + z² at the point P(2,1,3) in the direction of the vector a⃗ = î − 2k̂.",
+   "marks": "7",
+   "a_html": "<p>∇f = 4x î + 6y ĵ + 2z k̂</p>\n<p>At P(2,1,3): ∇f = 8î + 6ĵ + 6k̂</p>\n<p>a⃗ = î + 0ĵ − 2k̂, |a⃗| = √(1 + 4) = √5 ⇒ â = (î − 2k̂)/√5</p>\n<p>Directional derivative = ∇f · â = (8·1 + 6·0 + 6·(−2))/√5 = −4/√5</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> Directional derivative = −4/√5 ≈ −1.789 (negative: f is decreasing in this direction)</p>"
+  },
+  {
+   "no": "5(b)",
+   "q": "Evaluate ∫_C F⃗·dr⃗, where F⃗ = x² î + y³ ĵ and the curve C is the arc of the parabola y = x² in the xy plane from (0,0) to (1,1).",
+   "marks": "7",
+   "a_html": "<p>F⃗·dr⃗ = x² dx + y³ dy</p>\n<p>Curve: y = x² ⇒ dy = 2x dx, x: 0 → 1</p>\n<p>∫_C F⃗·dr⃗ = ∫₀¹ [x² + (x²)³·2x] dx = ∫₀¹ (x² + 2x⁷) dx = 1/3 + 2/8 = 1/3 + 1/4</p>\n<p>(Check: curl F⃗ = 0, field conservative, φ = x³/3 + y⁴/4 ⇒ φ(1,1) − φ(0,0) = 7/12 ✓)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∫_C F⃗·dr⃗ = 7/12</p>"
+  },
+  {
+   "no": "6(a)",
+   "q": "Evaluate the following integral using residue theorem ∮_C (4 − 3z)/[(z−1)(z−2)z] dz where C is the circle |z| = 3/2.",
+   "marks": "7",
+   "a_html": "<p><b>Poles:</b> z = 0, 1, 2 (sab simple). |z| = 3/2 ke andar: z = 0 aur z = 1. z = 2 bahar.</p>\n<ul><li>Res(z=0) = lim z·f(z) = (4 − 0)/[(0−1)(0−2)] = 4/2 = 2</li>\n<li>Res(z=1) = lim (z−1)f(z) = (4 − 3)/[(1−2)(1)] = −1</li></ul>\n<p><b>Residue theorem:</b> ∮ = 2πi × (sum of residues inside) = 2πi(2 − 1)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∮ = 2πi</p>"
+  },
+  {
+   "no": "6(b)",
+   "q": "Evaluate the integral ∫₀^{2π} dθ/(5 − 3cos θ).",
+   "marks": "7",
+   "a_html": "<p><b>Put</b> z = e^{iθ} ⇒ dθ = dz/(iz), cos θ = (z + 1/z)/2. θ: 0 → 2π ⇒ C: |z| = 1.</p>\n<p>I = ∮_C [1/(5 − 3(z² + 1)/(2z))]·dz/(iz) = ∮ 2 dz/[i(10z − 3z² − 3)] = (2i)∮ dz/(3z² − 10z + 3)</p>\n<p>(kyunki −2/i = 2i). 3z² − 10z + 3 = (3z − 1)(z − 3) ⇒ poles z = 1/3 (andar), z = 3 (bahar)</p>\n<p>Res(z = 1/3) = 1/[3(1/3 − 3)] = 1/(1 − 9) = −1/8</p>\n<p>I = 2i · 2πi · (−1/8) = (−4π)(−1/8) = π/2</p>\n<p>(Formula check: ∫₀^{2π} dθ/(a + b cos θ) = 2π/√(a² − b²) = 2π/√(25 − 9) = 2π/4 = π/2 ✓)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∫₀^{2π} dθ/(5 − 3cos θ) = π/2</p>"
+  },
+  {
+   "no": "7(a)",
+   "q": "Verify Stokes' theorem for the vector field F⃗ = (x² − y²)î + 2xy ĵ, integrated around the rectangle z = 0 and bounded by the lines x = 0, y = 0, x = a and y = b.",
+   "marks": "7",
+   "a_html": "<p><b>Stokes' theorem:</b> ∮_C F⃗·dr⃗ = ∬_S (∇×F⃗)·n̂ dS</p><svg viewBox='0 0 240 150' width='100%' style='max-width:480px;background:#fff'><line x1='30' y1='120' x2='220' y2='120' stroke='#000'/><line x1='30' y1='120' x2='30' y2='10' stroke='#000'/><rect x='30' y='40' width='150' height='80' fill='#eaf2ff' stroke='#1e8449' stroke-width='2'/><text x='15' y='135' font-size='11'>O</text><text x='175' y='135' font-size='11'>A(a,0)</text><text x='182' y='38' font-size='11'>B(a,b)</text><text x='0' y='38' font-size='11'>C(0,b)</text><text x='100' y='132' font-size='11'>→</text><text x='184' y='85' font-size='11'>↑</text><text x='100' y='36' font-size='11'>←</text><text x='18' y='85' font-size='11'>↓</text></svg>\n<h4>Surface integral (RHS)</h4>\n<p>∇×F⃗ = k̂[∂(2xy)/∂x − ∂(x² − y²)/∂y] = k̂(2y + 2y) = 4y k̂; n̂ = k̂</p>\n<p>∬ 4y dx dy = ∫₀ᵃ∫₀ᵇ 4y dy dx = 4·a·(b²/2) = 2ab²</p>\n<h4>Line integral (LHS)</h4>\n<p>F⃗·dr⃗ = (x² − y²)dx + 2xy dy</p>\n<ul><li>OA: y = 0, dy = 0, x: 0→a: ∫₀ᵃ x² dx = a³/3</li>\n<li>AB: x = a, dx = 0, y: 0→b: ∫₀ᵇ 2ay dy = ab²</li>\n<li>BC: y = b, dy = 0, x: a→0: ∫ₐ⁰ (x² − b²)dx = −a³/3 + ab²</li>\n<li>CO: x = 0, dx = 0: ∫ 0 dy = 0</li></ul>\n<p>Total = a³/3 + ab² − a³/3 + ab² + 0 = 2ab²</p>\n<p>LHS = RHS ⇒ Stokes' theorem verified.</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> ∮F⃗·dr⃗ = ∬(∇×F⃗)·n̂ dS = 2ab²</p>"
+  },
+  {
+   "no": "7(b)",
+   "q": "Define Gradient, Divergence and Curl.",
+   "marks": "7",
+   "a_html": "<p><b>Del operator:</b> ∇ = î ∂/∂x + ĵ ∂/∂y + k̂ ∂/∂z</p>\n<h4>1. Gradient (scalar field ka)</h4>\n<p>φ(x,y,z) scalar point function ho to <b>grad φ = ∇φ = (∂φ/∂x)î + (∂φ/∂y)ĵ + (∂φ/∂z)k̂</b> — ek vector.</p>\n<ul><li>Direction: φ ke maximum increase ki direction; magnitude = max rate of change.</li><li>∇φ surface φ = c ke <b>normal</b> hota hai.</li><li>Directional derivative along â = ∇φ·â.</li><li>Example: φ = x²y ⇒ ∇φ = 2xy î + x² ĵ.</li></ul>\n<h4>2. Divergence (vector field ka)</h4>\n<p>F⃗ = F₁î + F₂ĵ + F₃k̂ ho to <b>div F⃗ = ∇·F⃗ = ∂F₁/∂x + ∂F₂/∂y + ∂F₃/∂z</b> — ek scalar.</p>\n<ul><li>Physical meaning: point se unit volume se net outward flux (source/sink ki strength).</li><li>div F⃗ = 0 ⇒ F⃗ <b>solenoidal</b> (e.g. magnetic field, incompressible fluid).</li><li>Example: F⃗ = xî + yĵ + zk̂ ⇒ div F⃗ = 3.</li></ul>\n<h4>3. Curl (vector field ka)</h4>\n<p><b>curl F⃗ = ∇×F⃗</b> = | î ĵ k̂ ; ∂/∂x ∂/∂y ∂/∂z ; F₁ F₂ F₃ | = (∂F₃/∂y − ∂F₂/∂z)î + (∂F₁/∂z − ∂F₃/∂x)ĵ + (∂F₂/∂x − ∂F₁/∂y)k̂ — ek vector.</p>\n<ul><li>Physical meaning: field ki rotation; fluid mein curl v⃗ = 2ω⃗ (angular velocity ka double).</li><li>curl F⃗ = 0 ⇒ F⃗ <b>irrotational</b>, aur tab F⃗ = ∇φ (scalar potential exist karta hai).</li><li>Example: F⃗ = −yî + xĵ ⇒ curl F⃗ = 2k̂.</li></ul>\n<p><b>Identities:</b> curl(grad φ) = 0, div(curl F⃗) = 0.</p>"
+  },
+  {
+   "no": "8(a)",
+   "q": "Solve (D² − D′² − 3D + 3D′)z = e^{x+2y} + xy",
+   "marks": "7",
+   "a_html": "<p><b>Factorize:</b> D² − D′² − 3D + 3D′ = (D − D′)(D + D′) − 3(D − D′) = (D − D′)(D + D′ − 3)</p>\n<p><b>CF:</b> (D − D′)z = 0 ⇒ f₁(y + x); (D + D′ − 3)z = 0 ⇒ e^{3x} f₂(y − x)</p>\n<p>CF = f₁(y + x) + e^{3x} f₂(y − x)</p>\n<p><b>PI₁</b> = e^{x+2y}/[(D − D′)(D + D′ − 3)]. D = 1, D′ = 2: (D − D′) = −1, lekin (D + D′ − 3) = 0 ⇒ case of failure.</p>\n<p>PI₁ = (−1)·[1/(D + D′ − 3)]e^{x+2y} = −x·[1/(∂/∂D(D + D′ − 3))]e^{x+2y} = −x e^{x+2y}</p>\n<p><b>PI₂</b> = xy/[(D − D′)(D + D′ − 3)]</p>\n<ol><li>1/(D + D′ − 3) xy = −(1/3)[1 − (D+D′)/3]⁻¹xy = −(1/3)[1 + (D+D′)/3 + (D+D′)²/9]xy = −(1/3)[xy + (x + y)/3 + 2/9]</li>\n<li>Let u = −xy/3 − (x+y)/9 − 2/27. Ab 1/(D − D′)u = (1/D)[1 + D′/D + …]u</li>\n<li>D′u = −x/3 − 1/9 ⇒ (1/D)D′u = −x²/6 − x/9; D′²u = 0</li>\n<li>(1/D)[−xy/3 − x/9 − y/9 − 2/27 − x²/6 − x/9] = −x²y/6 − x²/18 − xy/9 − 2x/27 − x³/18 − x²/18</li></ol>\n<p>PI₂ = −x²y/6 − x³/18 − x²/9 − xy/9 − 2x/27  (verified: operator lagane par xy aata hai)</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> z = f₁(y + x) + e^{3x}f₂(y − x) − x e^{x+2y} − x²y/6 − x³/18 − x²/9 − xy/9 − 2x/27</p>"
+  },
+  {
+   "no": "8(b)",
+   "q": "By reducing to homogeneous, solve the differential equation: (1+x)² d²y/dx² + (1+x) dy/dx + y = 4cos{log(1+x)}.",
+   "marks": "7",
+   "a_html": "<p><b>Type:</b> Legendre's linear equation — Cauchy-Euler (homogeneous) form mein badlo.</p>\n<p><b>Put</b> 1 + x = eᵗ ⇒ t = log(1+x), θ = d/dt: (1+x)y′ = θy, (1+x)²y″ = θ(θ−1)y</p>\n<p>[θ(θ−1) + θ + 1]y = 4 cos t ⇒ (θ² + 1)y = 4 cos t</p>\n<p><b>CF:</b> θ = ±i ⇒ c₁ cos t + c₂ sin t</p>\n<p><b>PI</b> = 4·[1/(θ² + 1)]cos t — failure case; formula 1/(θ² + a²) cos at = (t/2a) sin at</p>\n<p>PI = 4·(t/2) sin t = 2t sin t</p>\n<p style=\"background:#eafaf1;border-left:4px solid #1e8449;padding:4px 8px\"><b>Answer:</b> y = c₁ cos(log(1+x)) + c₂ sin(log(1+x)) + 2 log(1+x)·sin(log(1+x))</p>"
+  }
+ ]
+}
