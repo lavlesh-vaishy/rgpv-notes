@@ -196,6 +196,10 @@ function groupOf(c){return /^BT-1/.test(c)?"A":"B"}
 function grp(){return LS.get("grp","A")}
 function setGrp(g){LS.set("grp",g);S.cache={};render()}
 function gCodes(){return S.order.filter(c=>groupOf(c)===grp())}
+function lang(){return LS.get("lang","en")}
+function setLang(l){LS.set("lang",l);render()}
+function langToggle(){const l=lang();return `<div class="grp"><button class="${l==="en"?"on":""}" onclick="setLang('en')">English</button><button class="${l==="hi"?"on":""}" onclick="setLang('hi')">हिंदी</button></div>`}
+function qL(q,k){return (lang()==="hi"&&q[k+"_hi"])||q[k]||""}
 function grpToggle(){const g=grp();return `<div class="grp"><button class="${g==="A"?"on":""}" onclick="setGrp('A')">Group A</button><button class="${g==="B"?"on":""}" onclick="setGrp('B')">Group B</button></div>`}
 function wmHtml(){return `<div class="wm">${S.user?`<a href="#/review">⭐ Review dein</a> • `:""}<a href="privacy.html">Privacy</a><br>Made by <b>Lavlesh Vaishy</b> · <a href="${PORTFOLIO}" target="_blank" rel="noopener">lavlesh-vaishy.github.io</a></div>`}
 
@@ -376,15 +380,17 @@ function vPaper(stem){
   if(d===undefined){loadPsol(stem);return h+`<div class="empty"><div class="spin"></div>Questions load ho rahe hain…</div>`}
   if(d===null) return h+`<div class="empty"><div class="spin"></div>Questions load ho rahe hain…</div>`;
   if(d===false) return h+`<div class="empty">Is paper ke typed questions aur solutions jald aayenge. Tab tak Original PDF dekhein.</div>`;
-  if(d.note) h+=`<p class="small"><b>Note:</b> ${esc(d.note)}</p>`;
+  const hasHi=(d.questions||[]).some(q=>q.a_html_hi);
+ if(hasHi) h+=`<p class="muted small" style="margin:10px 0 4px">Aap kis bhasha mein padhna chahte hain?</p>`+langToggle();
+ if(d.note) h+=`<p class="small"><b>Note:</b> ${esc(qL(d,"note"))}</p>`;
   if(!S.user){LS.set("after",location.hash);h+=`<div class="card small">🔒 Solutions dekhne ke liye <a href="#/login">login</a> karein (free). Questions sabke liye khule hain.</div>`}
-  h+=(d.questions||[]).map(q=>`<div class="pq"><div class="qh"><div class="qn">Q${esc(q.no)}</div><div class="qt">${esc(q.q)}</div>${q.marks?`<div class="mk">[${esc(q.marks)}]</div>`:""}</div>
-    ${S.user?`<details><summary>👁️ Solution dekhein</summary><div class="sa notes">${q.a_html||""}</div></details>`:`<a class="small" href="#/login">🔒 Login karke solution dekhein</a>`}</div>`).join("");
+  h+=(d.questions||[]).map(q=>`<div class="pq"><div class="qh"><div class="qn">Q${esc(q.no)}</div><div class="qt">${esc(qL(q,"q"))}</div>${q.marks?`<div class="mk">[${esc(q.marks)}]</div>`:""}</div>
+    ${S.user?`<details><summary>👁️ Solution dekhein</summary><div class="sa notes">${qL(q,"a_html")}</div></details>`:`<a class="small" href="#/login">🔒 Login karke solution dekhein</a>`}</div>`).join("");
   return h;
 }
 function pdfPaper(stem){const d=S.psol[stem];const p=S.papers.find(x=>pStem(x)===stem);if(!d||!p)return;
-  const html=`<h1>${esc(p.subject)} (${p.code})</h1><div class="meta">RGPV End Sem • ${esc(p.exam)} • Questions with solutions</div>${d.note?`<p><b>Note:</b> ${esc(d.note)}</p>`:""}`+
-   (d.questions||[]).map(q=>`<div class="qa"><div class="q">Q${esc(q.no)}. ${esc(q.q)}${q.marks?` [${esc(q.marks)}]`:""}</div><div>${q.a_html||""}</div></div>`).join("");
+  const html=`<h1>${esc(p.subject)} (${p.code})</h1><div class="meta">RGPV End Sem • ${esc(p.exam)} • Questions with solutions</div>${d.note?`<p><b>Note:</b> ${esc(qL(d,"note"))}`:""}`+
+   (d.questions||[]).map(q=>`<div class="qa"><div class="q">Q${esc(q.no)}. ${esc(qL(q,"q"))}${q.marks?` [${esc(q.marks)}]`:""}</div><div>${qL(q,"a_html")}</div></div>`).join("");
   makePdf(fn(p.code+"_"+p.exam+"_Solutions"),[html])}
 
 /* ================= REVIEW ================= */
