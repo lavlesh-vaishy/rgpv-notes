@@ -595,7 +595,8 @@
 "exam": "Jun 2025",
 "sort": 202506,
 "file": "papers/BT-204/BT-204-2025-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-jun-2025.html",
+"sol": true
 },
 {
 "code": "BT-204",
@@ -603,7 +604,8 @@
 "exam": "Dec 2024",
 "sort": 202412,
 "file": "papers/BT-204/BT-204-2024-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-dec-2024.html"
+"source": "https://www.rgpvonline.com/be/bt-204-basic-civil-engineering-and-engineering-mechanics-dec-2024.html",
+"sol": true
 },
 {
 "code": "BT-204",
