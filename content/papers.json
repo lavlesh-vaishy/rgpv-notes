@@ -383,7 +383,8 @@
 "exam": "Jun 2025",
 "sort": 202506,
 "file": "papers/BT-201/BT-201-2025-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-201-engineering-physics-jun-2025.html",
+"sol": true
 },
 {
 "code": "BT-201",
@@ -457,7 +458,8 @@
 "exam": "Jun 2025",
 "sort": 202506,
 "file": "papers/BT-202/BT-202-2025-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-202-mathematics-2-jun-2025.html",
+"sol": true
 },
 {
 "code": "BT-202",
@@ -522,7 +524,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-203/BT-203-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-203-basic-mechanical-engineering-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-203",
@@ -662,7 +665,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-205/BT-205-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-205-basic-computer-engineering-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-205",
