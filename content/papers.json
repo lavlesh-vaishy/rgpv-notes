@@ -5,7 +5,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-101/BT-101-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-101",
@@ -13,7 +14,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-101/BT-101-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-101-engineering-chemistry-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-101",
