@@ -88,7 +88,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-102/BT-102-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-102-mathematics-1-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-102-mathematics-1-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-102",
@@ -234,7 +235,8 @@
 "exam": "Dec 2025",
 "sort": 202512,
 "file": "papers/BT-104/BT-104-2025-DEC.pdf",
-"source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-dec-2025.html"
+"source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-dec-2025.html",
+"sol": true
 },
 {
 "code": "BT-104",
