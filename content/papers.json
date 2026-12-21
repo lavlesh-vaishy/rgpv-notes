@@ -79,7 +79,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-102/BT-102-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-102-mathematics-1-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-102-mathematics-1-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-102",
@@ -151,7 +152,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-103/BT-103-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-103-english-for-communication-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-103-english-for-communication-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-103",
@@ -223,7 +225,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-104/BT-104-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-104-basic-electrical-and-electronics-engineering-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-104",
@@ -295,7 +298,8 @@
 "exam": "Jun 2026",
 "sort": 202606,
 "file": "papers/BT-105/BT-105-2026-JUN.pdf",
-"source": "https://www.rgpvonline.com/be/bt-105-engineering-graphics-jun-2026.html"
+"source": "https://www.rgpvonline.com/be/bt-105-engineering-graphics-jun-2026.html",
+"sol": true
 },
 {
 "code": "BT-105",
