@@ -9,7 +9,7 @@ Live: https://lavlesh-vaishy.github.io/rgpv-notes/
 2. List the codes in `content/index.json`, e.g. `["BT-101","BT-102","BT-103","BT-104","BT-105"]`.
 3. Bump `VERSION` in `sw.js` (e.g. `rgpv-notes-v2`) so installed apps refresh their offline cache.
 
-A code listed in index.json without a file shows as "jald aa raha hai" (coming soon).
+A code listed in index.json without a file shows as "Coming Soon" (coming soon).
 
 ### Subject JSON schema
 ```

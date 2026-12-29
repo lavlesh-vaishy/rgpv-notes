@@ -330,7 +330,7 @@ function vHome(){
   let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group ${grp()} • Syllabus, Notes (diagrams ke saath), Solutions aur PDF – sab ek jagah, Hinglish mein.</p></div>`;
   h+=grpToggle()+examNotice();
   if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Wahi se padhein</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
-  h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"load ho raha hai…":S.missing[c]?"jald aa raha hai":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
+  h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"load ho raha hai…":S.missing[c]?"Coming Soon":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
    <a class="tile" href="#/syllabus"><div class="e">📋</div><b>Syllabus</b><small>Unit-wise</small></a>
    <a class="tile" href="#/papers"><div class="e">📝</div><b>Previous Papers</b><small>Group ${grp()} • ${S.papers.filter(p=>groupOf(p.code)===grp()).length} papers + solutions</small></a>
@@ -424,7 +424,7 @@ function vNotes(code,unit,mode){
   const isSol=mode==="sol", base=isSol?"#/solutions":"#/notes", label=isSol?"Solutions":"Notes";
   setTitle(isSol?"✅ Solutions":"📁 Notes");
   if(!S.user) {LS.set("after",location.hash);return needLogin(label)}
-  if(!code) return `<h2>${label}</h2>`+grpToggle()+`<p class="muted small">📁 Subject folder › Unit folder › Topic file</p>`+gCodes().map(c=>{const s=subj(c);return `<a class="item" href="${base}/${c}"><div class="ic">📁</div><div class="t"><b>${s.icon||""} ${esc(s.name)}</b><small>${c} • ${S.missing[c]||!(s.units||[]).length?"jald aa raha hai":(s.units||[]).length+" units • "+topicCount(s)+" topics"}</small></div><div class="ar">›</div></a>`}).join("");
+  if(!code) return `<h2>${label}</h2>`+grpToggle()+`<p class="muted small">📁 Subject folder › Unit folder › Topic file</p>`+gCodes().map(c=>{const s=subj(c);return `<a class="item" href="${base}/${c}"><div class="ic">📁</div><div class="t"><b>${s.icon||""} ${esc(s.name)}</b><small>${c} • ${S.missing[c]||!(s.units||[]).length?"Coming Soon":(s.units||[]).length+" units • "+topicCount(s)+" topics"}</small></div><div class="ar">›</div></a>`}).join("");
   const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
   if(!unit){
     let h=crumb([[label,base],[code]])+`<h2>📁 ${esc(s.name)}</h2>`;
