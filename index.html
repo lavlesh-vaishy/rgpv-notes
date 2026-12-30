@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RGPV Notes – B.Tech 1st Year</title>
-<meta name="description" content="RGPV B.Tech 1st year Group A & B notes, syllabus, solutions aur PDF – Hinglish mein.">
+<meta name="description" content="RGPV B.Tech 1st year Group A & B notes, syllabus, solutions and PDF – in simple English.">
 <meta name="theme-color" content="#3b2fc9">
 <link rel="canonical" href="https://lavlesh-vaishy.github.io/rgpv-notes/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="RGPV Notes – B.Tech 1st Year">
-<meta property="og:description" content="RGPV B.Tech 1st year Group A notes, syllabus, solutions, previous papers aur PDF – Hinglish mein, free.">
+<meta property="og:description" content="RGPV B.Tech 1st year Group A notes, syllabus, solutions, previous papers and PDF – in simple English, free.">
 <meta property="og:url" content="https://lavlesh-vaishy.github.io/rgpv-notes/">
 <meta property="og:image" content="https://lavlesh-vaishy.github.io/rgpv-notes/icons/icon-512.png">
 <link rel="manifest" href="manifest.json">
@@ -157,7 +157,7 @@ html.dark #app-loader .ring{background:rgba(30,32,50,.6);border-color:rgba(255,2
   <a href="#/me" data-t="me"><span>👤</span>Account</a>
 </nav>
 <main id="app"><div class="empty"><div class="spin"></div>Loading…</div></main>
-<div id="overlay"><div class="glbox"><div class="spin"></div><div id="ovTxt">PDF ban raha hai…</div></div></div>
+<div id="overlay"><div class="glbox"><div class="spin"></div><div id="ovTxt">Creating PDF…</div></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -201,7 +201,7 @@ function setLang(l){LS.set("lang",l);render()}
 function langToggle(){const l=lang();return `<div class="grp"><button class="${l==="en"?"on":""}" onclick="setLang('en')">English</button><button class="${l==="hi"?"on":""}" onclick="setLang('hi')">हिंदी</button></div>`}
 function qL(q,k){return (lang()==="hi"&&q[k+"_hi"])||q[k]||""}
 function grpToggle(){const g=grp();return `<div class="grp"><button class="${g==="A"?"on":""}" onclick="setGrp('A')">Group A</button><button class="${g==="B"?"on":""}" onclick="setGrp('B')">Group B</button></div>`}
-function wmHtml(){return `<div class="wm">${S.user?`<a href="#/review">⭐ Review dein</a> • `:""}<a href="privacy.html">Privacy</a><br>Made by <b>Lavlesh Vaishy</b> · <a href="${PORTFOLIO}" target="_blank" rel="noopener">lavlesh-vaishy.github.io</a></div>`}
+function wmHtml(){return `<div class="wm">${S.user?`<a href="#/review">⭐ Give a review</a> • `:""}<a href="privacy.html">Privacy</a><br>Made by <b>Lavlesh Vaishy</b> · <a href="${PORTFOLIO}" target="_blank" rel="noopener">lavlesh-vaishy.github.io</a></div>`}
 
 /* ================= STATE ================= */
 const S = {order:[], raw:{}, missing:{}, pending:{}, contentReady:false, papers:[], edits:{}, user:null, isAdmin:false, fbOk:false, authReady:false, cache:{}, profile:null, psol:{}};
@@ -279,10 +279,10 @@ async function loadEdits(){
   try{const snap=await db.collection("edits").get(); S.edits={}; snap.forEach(d=>S.edits[d.id]=d.data()); S.cache={};}catch(e){console.warn("edits",e)}
 }
 function needLogin(what){
-  return `<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h2>Login zaroori hai</h2><p class="muted">${esc(what||"Notes aur Solutions")} dekhne ke liye apne email se login karein. Free hai!</p>
-  <div class="btns" style="justify-content:center"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Naya account banayein</a></div></div>`;
+  return `<div class="card" style="text-align:center"><div style="font-size:40px">🔒</div><h2>Login required</h2><p class="muted">Log in with your email to view ${esc(what||"Notes and Solutions")}. It's free!</p>
+  <div class="btns" style="justify-content:center"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Create new account</a></div></div>`;
 }
-function authErr(e){const m={"auth/invalid-email":"Email galat hai.","auth/user-not-found":"Is email se koi account nahi mila.","auth/wrong-password":"Password galat hai.","auth/invalid-credential":"Email ya password galat hai.","auth/email-already-in-use":"Is email se account pehle se bana hai – Login karein.","auth/weak-password":"Password kam se kam 6 characters ka rakhein.","auth/too-many-requests":"Bahut zyada try – thodi der baad karein.","auth/network-request-failed":"Internet check karein."};return m[e.code]||e.message}
+function authErr(e){const m={"auth/invalid-email":"Invalid email.","auth/user-not-found":"No account found with this email.","auth/wrong-password":"Wrong password.","auth/invalid-credential":"Wrong email or password.","auth/email-already-in-use":"An account with this email already exists – please log in.","auth/weak-password":"Password must be at least 6 characters.","auth/too-many-requests":"Too many attempts – please try again later.","auth/network-request-failed":"Please check your internet connection."};return m[e.code]||e.message}
 /* Email the admin on every login/signup: student name, college, email (disclosed in privacy.html) */
 function loginAlert(kind){
   try{const u=S.user;if(!u)return;const p=S.profile||{};
@@ -295,24 +295,24 @@ function loginAlert(kind){
 async function doLogin(ev){ev.preventDefault();const f=ev.target;const b=f.querySelector("button");b.disabled=true;S._pendingAlert="login";
   try{await auth.signInWithEmailAndPassword(f.email.value.trim(),f.pw.value);toast("Welcome! ✅");go(LS.get("after","#/notes"))}catch(e){S._pendingAlert=null;toast(authErr(e),4000)}b.disabled=false}
 async function doSignup(ev){ev.preventDefault();const f=ev.target;const b=f.querySelector("button");
-  if(!f.college.value.trim()){toast("College ka naam zaroori hai");return}
+  if(!f.college.value.trim()){toast("College name is required");return}
   b.disabled=true;
   try{const c=await auth.createUserWithEmailAndPassword(f.email.value.trim(),f.pw.value);
     if(f.uname.value.trim()) await c.user.updateProfile({displayName:f.uname.value.trim()});
     try{await db.collection("users").doc(c.user.uid).set({email:c.user.email,name:f.uname.value.trim(),college:f.college.value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}
     S.profile={name:f.uname.value.trim(),college:f.college.value.trim(),email:c.user.email};S.user=c.user;S._pendingAlert=null;loginAlert("signup");
     try{await c.user.sendEmailVerification()}catch(e){}
-    toast("Account ban gaya! Verification email bheja gaya hai. ✅",4000);go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
+    toast("Account created! A verification email has been sent. ✅",4000);go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
 async function doForgot(ev){ev.preventDefault();const f=ev.target;
-  try{await auth.sendPasswordResetEmail(f.email.value.trim());toast("Password reset link email par bhej diya ✅ (Spam folder bhi dekhein)",5000);go("#/login")}catch(e){toast(authErr(e),4000)}}
+  try{await auth.sendPasswordResetEmail(f.email.value.trim());toast("Password reset link sent to your email ✅ (check your Spam folder too)",5000);go("#/login")}catch(e){toast(authErr(e),4000)}}
 const DEMO_EMAIL="demo.reviewer@rgpvnotes.app";
 async function deleteAccount(){const u=S.user;if(!u)return;
-  if((u.email||"").toLowerCase()===DEMO_EMAIL){toast("Demo account delete nahi ho sakta.",4000);return}
-  if(!confirm("Account hamesha ke liye delete ho jayega (email, naam, college). Pakka delete karein?"))return;
+  if((u.email||"").toLowerCase()===DEMO_EMAIL){toast("The demo account cannot be deleted.",4000);return}
+  if(!confirm("Your account (email, name, college) will be deleted permanently. Are you sure?"))return;
   try{try{await db.collection("users").doc(u.uid).delete()}catch(e){}
-    await u.delete();toast("Account delete ho gaya ✅",4000);go("#/")}
-  catch(e){toast(e.code==="auth/requires-recent-login"?"Suraksha ke liye pehle Logout karke dobara Login karein, phir delete dabayein.":"Delete nahi hua: "+(e.message||e.code),6000)}}
-async function logout(){await auth.signOut();toast("Logout ho gaye");go("#/")}
+    await u.delete();toast("Account deleted ✅",4000);go("#/")}
+  catch(e){toast(e.code==="auth/requires-recent-login"?"For security, please log out, log in again, then tap delete.":"Could not delete: "+(e.message||e.code),6000)}}
+async function logout(){await auth.signOut();toast("Logged out");go("#/")}
 
 /* ================= LOCAL: bookmarks / last read ================= */
 const isBm=id=>LS.get("bm",[]).includes(id);
@@ -327,28 +327,28 @@ function topicCount(s){return (s.units||[]).reduce((a,u)=>a+(u.topics||[]).lengt
 function vHome(){
   setTitle("📚 RGPV Notes");
   const last=LS.get("last",null), lt=last&&findTopic(last);
-  let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group ${grp()} • Syllabus, Notes (diagrams ke saath), Solutions aur PDF – sab ek jagah, Hinglish mein.</p></div>`;
+  let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group ${grp()} • Syllabus, Notes (with diagrams), Solutions and PDF – all in one place, in simple English.</p></div>`;
   h+=grpToggle()+examNotice();
-  if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Wahi se padhein</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
-  h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"load ho raha hai…":S.missing[c]?"Coming Soon":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
+  if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Continue reading</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
+  h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"loading…":S.missing[c]?"Coming Soon":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
    <a class="tile" href="#/syllabus"><div class="e">📋</div><b>Syllabus</b><small>Unit-wise</small></a>
    <a class="tile" href="#/papers"><div class="e">📝</div><b>Previous Papers</b><small>Group ${grp()} • ${S.papers.filter(p=>groupOf(p.code)===grp()).length} papers + solutions</small></a>
    <a class="tile" href="#/solutions"><div class="e">✅</div><b>Solutions</b><small>Topic-wise Q&A</small></a>
-   <a class="tile" href="#/search"><div class="e">🔍</div><b>Search</b><small>Koi bhi topic dhoondhein</small></a>
+   <a class="tile" href="#/search"><div class="e">🔍</div><b>Search</b><small>Search any topic</small></a>
    <a class="tile" href="#/bookmarks"><div class="e">⭐</div><b>Bookmarks</b><small>${LS.get("bm",[]).length} saved</small></a></div>`;
-  if(!S.user&&S.fbOk) h+=`<div class="card"><b>🔒 Notes dekhne ke liye login karein</b><p class="muted small">Syllabus sabke liye khula hai. Notes, Solutions aur PDF ke liye free account banayein.</p><div class="btns"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Sign up</a></div></div>`;
+  if(!S.user&&S.fbOk) h+=`<div class="card"><b>🔒 Log in to view notes</b><p class="muted small">The syllabus is open to everyone. Create a free account for Notes, Solutions and PDF.</p><div class="btns"><a class="btn" href="#/login">Login</a><a class="btn sec" href="#/signup">Sign up</a></div></div>`;
   return h;
 }
 
 function vSyllabus(code){
   setTitle("📋 Syllabus");
-  if(!code) return `<h2>Syllabus</h2>`+grpToggle()+`<p class="muted small">RGPV B.Tech 1st Year (Group ${grp()}) – subject chunein</p>`+gCodes().map(c=>{const s=subj(c);return `<a class="item" href="#/syllabus/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c}</small></div><div class="ar">›</div></a>`}).join("");
-  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  if(!code) return `<h2>Syllabus</h2>`+grpToggle()+`<p class="muted small">RGPV B.Tech 1st Year (Group ${grp()}) – choose a subject</p>`+gCodes().map(c=>{const s=subj(c);return `<a class="item" href="#/syllabus/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c}</small></div><div class="ar">›</div></a>`}).join("");
+  const s=subj(code); if(!s) return `<div class="empty">Subject not found</div>`;
   let h=crumb([["Syllabus","#/syllabus"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2>`;
   const np=S.papers.filter(p=>p.code===code).length;
-  if(np) h+=`<a class="item" href="#/papers/${code}"><div class="ic">📝</div><div class="t"><b>Previous Year Papers</b><small>${np} papers • 2022 se ab tak</small></div><div class="ar">›</div></a>`;
-  if(!s.syllabus.length) return h+`<div class="empty">Syllabus jald upload hoga.</div>`;
+  if(np) h+=`<a class="item" href="#/papers/${code}"><div class="ic">📝</div><div class="t"><b>Previous Year Papers</b><small>${np} papers • 2022 to date</small></div><div class="ar">›</div></a>`;
+  if(!s.syllabus.length) return h+`<div class="empty">Syllabus will be uploaded soon.</div>`;
   h+=s.syllabus.map(u=>`<div class="card syl"><b>Unit ${u.unit}: ${esc(u.title)}</b><ol>${(u.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>
    ${S.user?`<div class="btns"><a class="btn sm sec" href="#/notes/${code}/${u.unit}">📁 Notes</a><a class="btn sm sec" href="#/solutions/${code}/${u.unit}">✅ Solutions</a></div>`:""}</div>`).join("");
   return h;
@@ -357,11 +357,11 @@ function vSyllabus(code){
 function pStem(p){return (p.file||"").split("/").pop().replace(/\.pdf$/i,"")}
 function vPapers(code){
   setTitle("📝 Previous Papers");
-  if(!code) return `<h2>Previous Year Papers</h2>`+grpToggle()+`<p class="muted small">RGPV B.Tech 1st Year (Group ${grp()}) • 2022 se Jun 2026 tak • har question ke saath solution</p>`+gCodes().map(c=>{const s=subj(c);const n=S.papers.filter(p=>p.code===c).length;return `<a class="item" href="#/papers/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c} • ${n?n+" papers":"jald aa rahe hain"}</small></div><div class="ar">›</div></a>`}).join("");
-  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  if(!code) return `<h2>Previous Year Papers</h2>`+grpToggle()+`<p class="muted small">RGPV B.Tech 1st Year (Group ${grp()}) • 2022 to Jun 2026 • solution with every question</p>`+gCodes().map(c=>{const s=subj(c);const n=S.papers.filter(p=>p.code===c).length;return `<a class="item" href="#/papers/${c}"><div class="ic">${s.icon||"📘"}</div><div class="t"><b>${esc(s.name)}</b><small>${c} • ${n?n+" papers":"coming soon"}</small></div><div class="ar">›</div></a>`}).join("");
+  const s=subj(code); if(!s) return `<div class="empty">Subject not found</div>`;
   const list=S.papers.filter(p=>p.code===code).sort((a,b)=>b.sort-a.sort);
-  let h=crumb([["Papers","#/papers"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2><p class="muted small">Paper tap karein – har question ke bagal mein solution (tap karke dekhein). PDF bhi wahin milega.</p>`;
-  if(!list.length) return h+`<div class="empty">Papers jald upload honge.</div>`;
+  let h=crumb([["Papers","#/papers"],[code]])+`<h2>${s.icon||""} ${esc(s.name)} <span class="pill">${code}</span></h2><p class="muted small">Tap a paper – each question has its solution beside it (tap to reveal). The PDF is there too.</p>`;
+  if(!list.length) return h+`<div class="empty">Papers will be uploaded soon.</div>`;
   return h+list.map(p=>`<a class="item" href="#/paper/${esc(pStem(p))}"><div class="ic">📄</div><div class="t"><b>${esc(p.exam)}</b><small>${code} • RGPV End Sem${p.sol?" • ✅ Solutions":""}</small></div><div class="ar">›</div></a>`).join("")+`<p class="muted small">Papers source: rgpvonline.com</p>`;
 }
 async function loadPsol(stem){
@@ -372,20 +372,20 @@ async function loadPsol(stem){
 }
 function vPaper(stem){
   setTitle("📝 Paper");
-  const p=S.papers.find(x=>pStem(x)===stem); if(!p) return `<div class="empty">Paper nahi mila</div>`;
+  const p=S.papers.find(x=>pStem(x)===stem); if(!p) return `<div class="empty">Paper not found</div>`;
   const s=subj(p.code)||{name:p.subject};
   let h=crumb([["Papers","#/papers"],[p.code,"#/papers/"+p.code],[p.exam]])+`<h2>${esc(s.name)} <span class="pill">${p.code}</span></h2><p class="muted small">RGPV End Sem • ${esc(p.exam)}</p>
    <div class="btns"><a class="btn sm" href="${esc(p.file)}" target="_blank" rel="noopener">📄 Original PDF</a>${S.psol[stem]?`<button class="btn sm sec" onclick="pdfPaper('${esc(stem)}')">⬇️ Paper + Solutions PDF</button>`:""}</div>`;
   const d=S.psol[stem];
-  if(d===undefined){loadPsol(stem);return h+`<div class="empty"><div class="spin"></div>Questions load ho rahe hain…</div>`}
-  if(d===null) return h+`<div class="empty"><div class="spin"></div>Questions load ho rahe hain…</div>`;
-  if(d===false) return h+`<div class="empty">Is paper ke typed questions aur solutions jald aayenge. Tab tak Original PDF dekhein.</div>`;
+  if(d===undefined){loadPsol(stem);return h+`<div class="empty"><div class="spin"></div>Loading questions…</div>`}
+  if(d===null) return h+`<div class="empty"><div class="spin"></div>Loading questions…</div>`;
+  if(d===false) return h+`<div class="empty">Typed questions and solutions for this paper are coming soon. Until then, see the Original PDF.</div>`;
   const hasHi=(d.questions||[]).some(q=>q.a_html_hi);
- if(hasHi) h+=`<p class="muted small" style="margin:10px 0 4px">Aap kis bhasha mein padhna chahte hain?</p>`+langToggle();
+ if(hasHi) h+=`<p class="muted small" style="margin:10px 0 4px">Which language would you like to read in?</p>`+langToggle();
  if(d.note) h+=`<p class="small"><b>Note:</b> ${esc(qL(d,"note"))}</p>`;
-  if(!S.user){LS.set("after",location.hash);h+=`<div class="card small">🔒 Solutions dekhne ke liye <a href="#/login">login</a> karein (free). Questions sabke liye khule hain.</div>`}
+  if(!S.user){LS.set("after",location.hash);h+=`<div class="card small">🔒 To view solutions, <a href="#/login">login</a> (free). Questions are open to everyone.</div>`}
   h+=(d.questions||[]).map(q=>`<div class="pq"><div class="qh"><div class="qn">Q${esc(q.no)}</div><div class="qt">${esc(qL(q,"q"))}</div>${q.marks?`<div class="mk">[${esc(q.marks)}]</div>`:""}</div>
-    ${S.user?`<details><summary>👁️ Solution dekhein</summary><div class="sa notes">${qL(q,"a_html")}</div></details>`:`<a class="small" href="#/login">🔒 Login karke solution dekhein</a>`}</div>`).join("");
+    ${S.user?`<details><summary>👁️ Show solution</summary><div class="sa notes">${qL(q,"a_html")}</div></details>`:`<a class="small" href="#/login">🔒 Log in to see the solution</a>`}</div>`).join("");
   return h;
 }
 function pdfPaper(stem){const d=S.psol[stem];const p=S.papers.find(x=>pStem(x)===stem);if(!d||!p)return;
@@ -399,25 +399,25 @@ function vReview(){
   setTitle("⭐ Review");
   if(!S.user){LS.set("after","#/review");return needLogin("Review")}
   _rv=_rv||0;
-  return `<div class="card"><h2>⭐ App ka review dein</h2><p class="muted small">Aapka feedback app ko behtar banata hai. Review admin (Lavlesh Vaishy) ko dikhta hai.</p>
+  return `<div class="card"><h2>⭐ Review the app</h2><p class="muted small">Your feedback makes the app better. Reviews are visible to the admin (Lavlesh Vaishy).</p>
   <div class="stars" id="stars">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=_rv?"on":""}" onclick="_rv=${i};document.querySelectorAll('#stars button').forEach((b,j)=>b.classList.toggle('on',j<${i}))">★</button>`).join("")}</div>
-  <form onsubmit="saveReview(event)"><label>Aapka review</label><textarea name="txt" maxlength="1000" style="font-family:inherit;font-size:15px" placeholder="Kya accha laga, kya sudharna chahiye…"></textarea><button class="btn" style="width:100%;justify-content:center">Review bhejein</button></form></div>`;
+  <form onsubmit="saveReview(event)"><label>Your review</label><textarea name="txt" maxlength="1000" style="font-family:inherit;font-size:15px" placeholder="What did you like, what should be improved…"></textarea><button class="btn" style="width:100%;justify-content:center">Submit review</button></form></div>`;
 }
 async function saveReview(ev){ev.preventDefault();const f=ev.target;const b=f.querySelector("button");
-  if(!_rv) return toast("Pehle stars chunein ⭐");
+  if(!_rv) return toast("Please choose stars first ⭐");
   const u=S.user,p=S.profile||{};const doc={uid:u.uid,email:u.email,name:p.name||u.displayName||"",college:p.college||"",rating:_rv,text:f.txt.value.trim().slice(0,1000),at:firebase.firestore.FieldValue.serverTimestamp()};
   b.disabled=true;
   try{await db.collection("reviews").add(doc)}
   catch(e){ /* fallback if Firestore rules don't allow a reviews collection yet: keep it on the user's own doc */
     try{await db.collection("users").doc(u.uid).set({review:{rating:doc.rating,text:doc.text,at:doc.at}},{merge:true})}catch(e2){b.disabled=false;return toast("Error: "+e2.message,5000)}}
-  _rv=0;toast("Shukriya! Review mil gaya 🙏");go("#/")}
+  _rv=0;toast("Thank you! Review received 🙏");go("#/")}
 async function loadReviews(){
   const el=$("#rlist");const rows=[];
   try{const snap=await db.collection("reviews").get();snap.forEach(d=>rows.push(d.data()))}catch(e){}
   try{const snap=await db.collection("users").get();snap.forEach(d=>{const r=d.data();if(r.review)rows.push({...r.review,name:r.name,email:r.email,college:r.college})})}catch(e){}
   rows.sort((a,b)=>((b.at&&b.at.seconds)||0)-((a.at&&a.at.seconds)||0));
   const avg=rows.length?(rows.reduce((a,r)=>a+(Number(r.rating)||0),0)/rows.length).toFixed(1):"—";
-  el.innerHTML=`<p>Total: <b>${rows.length}</b> • Average: <b>${avg} ★</b></p>`+rows.map(r=>`<div class="item"><div class="ic">${"★".repeat(Number(r.rating)||0)}</div><div class="t"><b>${esc(r.name||"—")}</b><small>${esc(r.email||"")}${r.college?" • "+esc(r.college):""} • ${r.at?new Date(r.at.seconds*1000).toLocaleString("en-IN"):""}</small><div>${esc(r.text||"")}</div></div></div>`).join("")||`<div class="empty">Abhi koi review nahi.</div>`;
+  el.innerHTML=`<p>Total: <b>${rows.length}</b> • Average: <b>${avg} ★</b></p>`+rows.map(r=>`<div class="item"><div class="ic">${"★".repeat(Number(r.rating)||0)}</div><div class="t"><b>${esc(r.name||"—")}</b><small>${esc(r.email||"")}${r.college?" • "+esc(r.college):""} • ${r.at?new Date(r.at.seconds*1000).toLocaleString("en-IN"):""}</small><div>${esc(r.text||"")}</div></div></div>`).join("")||`<div class="empty">No reviews yet.</div>`;
 }
 
 function vNotes(code,unit,mode){
@@ -425,17 +425,17 @@ function vNotes(code,unit,mode){
   setTitle(isSol?"✅ Solutions":"📁 Notes");
   if(!S.user) {LS.set("after",location.hash);return needLogin(label)}
   if(!code) return `<h2>${label}</h2>`+grpToggle()+`<p class="muted small">📁 Subject folder › Unit folder › Topic file</p>`+gCodes().map(c=>{const s=subj(c);return `<a class="item" href="${base}/${c}"><div class="ic">📁</div><div class="t"><b>${s.icon||""} ${esc(s.name)}</b><small>${c} • ${S.missing[c]||!(s.units||[]).length?"Coming Soon":(s.units||[]).length+" units • "+topicCount(s)+" topics"}</small></div><div class="ar">›</div></a>`}).join("");
-  const s=subj(code); if(!s) return `<div class="empty">Subject nahi mila</div>`;
+  const s=subj(code); if(!s) return `<div class="empty">Subject not found</div>`;
   if(!unit){
     let h=crumb([[label,base],[code]])+`<h2>📁 ${esc(s.name)}</h2>`;
-    if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfSubject('${code}')">⬇️ Poore subject ki PDF</button></div>`;
-    if(!(s.units||[]).length) return h+`<div class="empty">Is subject ke notes jald aa rahe hain.</div>`;
+    if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfSubject('${code}')">⬇️ Full subject PDF</button></div>`;
+    if(!(s.units||[]).length) return h+`<div class="empty">Notes for this subject are coming soon.</div>`;
     return h+s.units.map(u=>`<a class="item" href="${base}/${code}/${u.unit}"><div class="ic">📂</div><div class="t"><b>Unit ${u.unit}: ${esc(u.title)}</b><small>${(u.topics||[]).length} topics${isSol?" • "+(u.topics||[]).reduce((a,t)=>a+(t.solutions||[]).length,0)+" questions":""}</small></div><div class="ar">›</div></a>`).join("");
   }
-  const u=(s.units||[]).find(x=>String(x.unit)===String(unit)); if(!u) return `<div class="empty">Unit nahi mila</div>`;
+  const u=(s.units||[]).find(x=>String(x.unit)===String(unit)); if(!u) return `<div class="empty">Unit not found</div>`;
   let h=crumb([[label,base],[code,base+"/"+code],["Unit "+u.unit]])+`<h2>📂 Unit ${u.unit}: ${esc(u.title)}</h2>`;
-  if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfUnit('${code}',${u.unit})">⬇️ Is unit ki PDF</button></div>`;
-  h+=(u.topics||[]).map((t,i)=>`<a class="item" href="${isSol?"#/soltopic/":"#/topic/"}${esc(t.id)}"><div class="ic">${isSol?"📝":"📄"}</div><div class="t"><b>${i+1}. ${esc(t.title)}</b><small>${isSol?(t.solutions||[]).length+" solved questions":"Notes"+((t.tricks||[]).length?" • "+t.tricks.length+" tricks":"")}${isBm(t.id)?" • ⭐":""}</small></div><div class="ar">›</div></a>`).join("")||`<div class="empty">Koi topic nahi</div>`;
+  if(!isSol) h+=`<div class="btns"><button class="btn sm" onclick="pdfUnit('${code}',${u.unit})">⬇️ PDF of this unit</button></div>`;
+  h+=(u.topics||[]).map((t,i)=>`<a class="item" href="${isSol?"#/soltopic/":"#/topic/"}${esc(t.id)}"><div class="ic">${isSol?"📝":"📄"}</div><div class="t"><b>${i+1}. ${esc(t.title)}</b><small>${isSol?(t.solutions||[]).length+" solved questions":"Notes"+((t.tricks||[]).length?" • "+t.tricks.length+" tricks":"")}${isBm(t.id)?" • ⭐":""}</small></div><div class="ar">›</div></a>`).join("")||`<div class="empty">No topics</div>`;
   return h;
 }
 
@@ -446,14 +446,14 @@ function neighbours(id){const all=allTopics();const i=all.findIndex(x=>x.t.id===
 function vTopic(id,mode){
   const isSol=mode==="sol";
   if(!S.user){LS.set("after",location.hash);return needLogin()}
-  const x=findTopic(id); if(!x) return `<div class="empty">Topic nahi mila</div>`;
+  const x=findTopic(id); if(!x) return `<div class="empty">Topic not found</div>`;
   const {code,s,u,t}=x; setTitle(t.title); markRead(id);
   const [p,n]=neighbours(id);
   let h=crumb([[isSol?"Solutions":"Notes",isSol?"#/solutions":"#/notes"],[code,(isSol?"#/solutions/":"#/notes/")+code],["Unit "+u.unit,(isSol?"#/solutions/":"#/notes/")+code+"/"+u.unit]]);
   h+=`<div class="row"><h2 style="flex:1">${esc(t.title)}</h2><button class="star" onclick="toggleBm('${esc(id)}')" title="Bookmark">${isBm(id)?"★":"☆"}</button></div>`;
-  h+=`<div class="btns"><button class="btn sm" onclick="pdfTopic('${esc(id)}')">⬇️ PDF</button>${isSol?`<a class="btn sm sec" href="#/topic/${esc(id)}">📄 Notes dekhein</a>`:`<a class="btn sm sec" href="#/soltopic/${esc(id)}">✅ Solutions (${(t.solutions||[]).length})</a>`}${S.isAdmin?`<a class="btn sm sec" href="#/admin/edit/${esc(id)}">✏️ Edit</a>`:""}</div>`;
-  if(isSol) h+=(t.solutions||[]).length?solHtml(t,false):`<div class="empty">Is topic ke solutions jald aayenge.</div>`;
-  else h+=`<div class="card notes">${t.notes_html||'<p class="muted">Notes jald aayenge.</p>'}</div>`+tricksHtml(t);
+  h+=`<div class="btns"><button class="btn sm" onclick="pdfTopic('${esc(id)}')">⬇️ PDF</button>${isSol?`<a class="btn sm sec" href="#/topic/${esc(id)}">📄 View notes</a>`:`<a class="btn sm sec" href="#/soltopic/${esc(id)}">✅ Solutions (${(t.solutions||[]).length})</a>`}${S.isAdmin?`<a class="btn sm sec" href="#/admin/edit/${esc(id)}">✏️ Edit</a>`:""}</div>`;
+  if(isSol) h+=(t.solutions||[]).length?solHtml(t,false):`<div class="empty">Solutions for this topic are coming soon.</div>`;
+  else h+=`<div class="card notes">${t.notes_html||'<p class="muted">Notes coming soon.</p>'}</div>`+tricksHtml(t);
   const lk=isSol?"#/soltopic/":"#/topic/";
   h+=`<div class="navrow">${p?`<a class="btn sec" href="${lk}${esc(p.t.id)}">‹ ${esc(p.t.title.slice(0,30))}</a>`:"<span></span>"}${n?`<a class="btn sec" style="justify-content:flex-end" href="${lk}${esc(n.t.id)}">${esc(n.t.title.slice(0,30))} ›</a>`:"<span></span>"}</div>`;
   return h;
@@ -469,63 +469,63 @@ let _sidx=null;
 function doSearch(q){
   history.replaceState(null,"","#/search/"+encodeURIComponent(q));
   const box=$("#sres"); if(!box) return; q=q.trim().toLowerCase();
-  if(q.length<2){box.innerHTML=`<p class="muted small">Kam se kam 2 letters likhein.</p>`;return}
+  if(q.length<2){box.innerHTML=`<p class="muted small">Type at least 2 letters.</p>`;return}
   if(!_sidx||_sidx.k!==Object.keys(S.edits).length+"|"+S.order.join()) _sidx={k:Object.keys(S.edits).length+"|"+S.order.join(),list:allTopics().map(x=>({...x,txt:(x.t.title+" "+strip(x.t.notes_html)+" "+(x.t.tricks||[]).join(" ")).toLowerCase(),qs:(x.t.solutions||[]).map(s=>s.q).join(" ").toLowerCase()}))};
   const words=q.split(/\s+/);
   const res=_sidx.list.map(x=>{let sc=0;words.forEach(w=>{if(x.t.title.toLowerCase().includes(w))sc+=10;if(x.txt.includes(w))sc+=2;if(x.qs.includes(w))sc+=3});return {x,sc,allw:words.every(w=>x.txt.includes(w)||x.qs.includes(w))}}).filter(r=>r.allw).sort((a,b)=>b.sc-a.sc).slice(0,40);
   // syllabus hits
   const syl=[];S.order.forEach(c=>(subj(c).syllabus||[]).forEach(u=>(u.topics||[]).forEach(t=>{if(words.every(w=>t.toLowerCase().includes(w)))syl.push({c,u,t})})));
   box.innerHTML=(res.length?res.map(({x})=>{const txt=x.txt;const i=txt.indexOf(words[0]);const sn=i>=0?txt.slice(Math.max(0,i-40),i+80):"";return `<a class="item" href="#/topic/${esc(x.t.id)}"><div class="ic">📄</div><div class="t"><b>${esc(x.t.title)}</b><small>${x.code} • Unit ${x.u.unit} • …${esc(sn)}…</small></div></a>`}).join(""):"")
-   +(syl.length?`<p class="muted small" style="margin-top:14px">Syllabus mein:</p>`+syl.slice(0,15).map(r=>`<a class="item" href="#/syllabus/${r.c}"><div class="ic">📋</div><div class="t"><b>${esc(r.t)}</b><small>${r.c} • Unit ${r.u.unit}</small></div></a>`).join(""):"")
-   ||`<div class="empty">Kuch nahi mila 🤔</div>`;
-  if(!S.user&&res.length) box.insertAdjacentHTML("afterbegin",`<p class="small muted">🔒 Topic kholne ke liye login karna hoga.</p>`);
+   +(syl.length?`<p class="muted small" style="margin-top:14px">In syllabus:</p>`+syl.slice(0,15).map(r=>`<a class="item" href="#/syllabus/${r.c}"><div class="ic">📋</div><div class="t"><b>${esc(r.t)}</b><small>${r.c} • Unit ${r.u.unit}</small></div></a>`).join(""):"")
+   ||`<div class="empty">Nothing found 🤔</div>`;
+  if(!S.user&&res.length) box.insertAdjacentHTML("afterbegin",`<p class="small muted">🔒 Log in to open a topic.</p>`);
 }
 
 function vBookmarks(){
   setTitle("⭐ Bookmarks");
   const bm=LS.get("bm",[]).map(findTopic).filter(Boolean), rc=LS.get("recent",[]).map(findTopic).filter(Boolean);
   const li=x=>`<a class="item" href="#/topic/${esc(x.t.id)}"><div class="ic">📄</div><div class="t"><b>${esc(x.t.title)}</b><small>${x.code} • Unit ${x.u.unit}</small></div><div class="ar">›</div></a>`;
-  return `<h2>⭐ Bookmarks</h2>${bm.length?bm.map(li).join(""):`<p class="muted small">Topic page par ☆ dabakar bookmark karein.</p>`}<h2 style="margin-top:20px">🕘 Recently read</h2>${rc.length?rc.map(li).join(""):`<p class="muted small">Abhi tak kuch nahi padha.</p>`}`;
+  return `<h2>⭐ Bookmarks</h2>${bm.length?bm.map(li).join(""):`<p class="muted small">Tap ☆ on a topic page to bookmark it.</p>`}<h2 style="margin-top:20px">🕘 Recently read</h2>${rc.length?rc.map(li).join(""):`<p class="muted small">Nothing read yet.</p>`}`;
 }
 
 function vLogin(kind){
   setTitle("👤 Account");
-  if(!S.fbOk) return `<div class="card">Login abhi set up ho raha hai. Thodi der baad try karein.</div>`;
-  if(kind==="signup") return `<div class="card"><h2>Naya account</h2><form onsubmit="doSignup(event)"><label>Naam</label><input name="uname" required placeholder="Aapka naam"><label>College</label><input name="college" required placeholder="College ka naam"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><p class="small muted">Sign up / login karne par aapka naam, college aur email admin (Lavlesh Vaishy) ko email alert ke roop mein jaata hai. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Pehle se account hai? <a href="#/login">Login</a></p></div>`;
-  if(kind==="forgot") return `<div class="card"><h2>Password bhool gaye?</h2><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;justify-content:center">Reset link bhejein</button></form><p class="small"><a href="#/login">← Login</a></p></div>`;
-  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><p class="small muted">Login karne par aapka naam, college aur email admin ko email alert mein jaata hai. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Password bhool gaye?</a> • <a href="#/signup">Naya account banayein</a></p><p class="small muted"><a href="privacy.html">Privacy Policy</a></p></div>`;
+  if(!S.fbOk) return `<div class="card">Login is being set up. Please try again in a while.</div>`;
+  if(kind==="signup") return `<div class="card"><h2>New account</h2><form onsubmit="doSignup(event)"><label>Name</label><input name="uname" required placeholder="Aapka naam"><label>College</label><input name="college" required placeholder="College name"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><p class="small muted">When you sign up / log in, your name, college and email are sent to the admin (Lavlesh Vaishy) as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Already have an account? <a href="#/login">Login</a></p></div>`;
+  if(kind==="forgot") return `<div class="card"><h2>Forgot password?</h2><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;justify-content:center">Send reset link</button></form><p class="small"><a href="#/login">← Login</a></p></div>`;
+  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><p class="small muted">When you log in, your name, college and email are sent to the admin as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Forgot password?</a> • <a href="#/signup">Create new account</a></p><p class="small muted"><a href="privacy.html">Privacy Policy</a></p></div>`;
 }
 
 function vMe(){
   setTitle("👤 Account");
   if(!S.user) return vLogin("login");
   const u=S.user;
-  return `<div class="card"><div style="font-size:36px">👤</div><b>${esc(u.displayName||"Student")}</b><div class="muted small">${esc(u.email)} ${u.emailVerified?"✅ verified":"• email verify nahi hua"}</div>
-   ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email bheja ✅')).catch(e=>toast(e.message))">Verification email dobara bhejein</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">Maine verify kar liya</button></div>`}
+  return `<div class="card"><div style="font-size:36px">👤</div><b>${esc(u.displayName||"Student")}</b><div class="muted small">${esc(u.email)} ${u.emailVerified?"✅ verified":"• email not verified"}</div>
+   ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email bheja ✅')).catch(e=>toast(e.message))">Resend verification email</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">I have verified</button></div>`}
    <div class="btns">${S.isAdmin?`<a class="btn" href="#/admin">🛠️ Admin Panel</a>`:""}<a class="btn sec" href="#/bookmarks">⭐ Bookmarks</a><button class="btn bad" onclick="logout()">Logout</button></div></div>
-   ${ADMIN_EMAILS.includes((u.email||"").toLowerCase())&&!u.emailVerified?`<div class="card small">Admin panel ke liye pehle email verify karein (inbox/spam mein link), phir “Maine verify kar liya” dabayein.</div>`:""}
-   ${S.profile&&!S.profile.college?`<div class="card small"><b>🏫 College add karein</b><form onsubmit="saveCollege(event)"><input name="college" required placeholder="College ka naam"><button class="btn sm">Save</button></form></div>`:""}
-   <div class="card small"><a href="#/review">⭐ App ka review dein</a></div>
-   <div class="card small"><a href="privacy.html">🔐 Privacy Policy</a><div class="btns"><button class="btn sm bad" onclick="deleteAccount()">🗑️ Account delete karein</button></div><div class="muted">Account delete karne par aapka email, naam aur college hamesha ke liye hat jayega.</div></div>
-   <div class="card small muted">App: RGPV Notes v${APP_VERSION} • Mobile par “Add to Home screen” karke app ki tarah use karein.</div>`;
+   ${ADMIN_EMAILS.includes((u.email||"").toLowerCase())&&!u.emailVerified?`<div class="card small">To use the Admin panel, first verify your email (link in inbox/spam), then tap “I have verified”.</div>`:""}
+   ${S.profile&&!S.profile.college?`<div class="card small"><b>🏫 Add your college</b><form onsubmit="saveCollege(event)"><input name="college" required placeholder="College name"><button class="btn sm">Save</button></form></div>`:""}
+   <div class="card small"><a href="#/review">⭐ Review the app</a></div>
+   <div class="card small"><a href="privacy.html">🔐 Privacy Policy</a><div class="btns"><button class="btn sm bad" onclick="deleteAccount()">🗑️ Delete account</button></div><div class="muted">Deleting your account permanently removes your email, name and college.</div></div>
+   <div class="card small muted">App: RGPV Notes v${APP_VERSION} • On mobile, use “Add to Home screen” to use it like an app.</div>`;
 }
 
 async function saveCollege(ev){ev.preventDefault();const v=ev.target.college.value.trim();if(!v)return;
-  try{await db.collection("users").doc(S.user.uid).set({college:v},{merge:true});S.profile={...(S.profile||{}),college:v};toast("Save ho gaya ✅");render()}catch(e){toast("Error: "+e.message,5000)}}
+  try{await db.collection("users").doc(S.user.uid).set({college:v},{merge:true});S.profile={...(S.profile||{}),college:v};toast("Saved ✅");render()}catch(e){toast("Error: "+e.message,5000)}}
 /* ================= ADMIN ================= */
 function vAdmin(sub,arg){
   setTitle("🛠️ Admin");
   if(!S.user) return needLogin("Admin panel");
-  if(!S.isAdmin) return `<div class="card">⛔ Ye section sirf admin ke liye hai.${ADMIN_EMAILS.includes((S.user.email||"").toLowerCase())?" Pehle Account tab se email verify karein.":""}</div>`;
+  if(!S.isAdmin) return `<div class="card">⛔ This section is for admin only.${ADMIN_EMAILS.includes((S.user.email||"").toLowerCase())?" First verify your email from the Account tab.":""}</div>`;
   if(sub==="users"){ setTimeout(loadUsers,0); return crumb([["Admin","#/admin"],["Users"]])+`<h2>👥 Registered users</h2><div id="ulist" class="muted">Loading…</div>`}
   if(sub==="reviews"){ setTimeout(loadReviews,0); return crumb([["Admin","#/admin"],["Reviews"]])+`<h2>⭐ Reviews</h2><div id="rlist" class="muted">Loading…</div>`}
   if(sub==="edit"||sub==="new") return adminEditor(sub,arg);
   const ec=Object.keys(S.edits).length;
-  let h=`<h2>🛠️ Admin Panel</h2><div class="btns"><a class="btn" href="#/admin/users">👥 Users</a><a class="btn" href="#/admin/reviews">⭐ Reviews</a><a class="btn sec" href="#/admin/new">➕ Naya topic</a></div>
-  <p class="muted small">Edits Firestore mein save hote hain aur JSON content ke upar apply hote hain (${ec} edits). Edit karne ke liye topic chunein:</p>
-  <select onchange="go('#/admin/s/'+this.value)"><option value="">— Subject chunein —</option>${S.order.map(c=>`<option ${sub==="s"&&arg===c?"selected":""} value="${c}">${c} – ${esc(subj(c).name)}</option>`).join("")}</select>`;
+  let h=`<h2>🛠️ Admin Panel</h2><div class="btns"><a class="btn" href="#/admin/users">👥 Users</a><a class="btn" href="#/admin/reviews">⭐ Reviews</a><a class="btn sec" href="#/admin/new">➕ New topic</a></div>
+  <p class="muted small">Edits are saved in Firestore and applied on top of the JSON content (${ec} edits). Choose a topic to edit:</p>
+  <select onchange="go('#/admin/s/'+this.value)"><option value="">— Choose subject —</option>${S.order.map(c=>`<option ${sub==="s"&&arg===c?"selected":""} value="${c}">${c} – ${esc(subj(c).name)}</option>`).join("")}</select>`;
   if(sub==="s"&&arg){const s=subj(arg);
-    h+=(s.units||[]).map(u=>`<div class="card"><b>Unit ${u.unit}: ${esc(u.title)}</b>${(u.topics||[]).map(t=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span style="flex:1">${esc(t.title)} ${t._new?'<span class="pill">new</span>':t._edited?'<span class="pill">edited</span>':""}</span><a class="btn sm sec" href="#/admin/edit/${esc(t.id)}">✏️</a></div>`).join("")}<div class="btns"><a class="btn sm sec" href="#/admin/new/${arg}~${u.unit}">➕ Is unit mein topic</a></div></div>`).join("")||`<div class="empty">Abhi content nahi – “Naya topic” se add karein.</div>`;
+    h+=(s.units||[]).map(u=>`<div class="card"><b>Unit ${u.unit}: ${esc(u.title)}</b>${(u.topics||[]).map(t=>`<div class="row" style="padding:6px 0;border-bottom:1px solid var(--bd)"><span style="flex:1">${esc(t.title)} ${t._new?'<span class="pill">new</span>':t._edited?'<span class="pill">edited</span>':""}</span><a class="btn sm sec" href="#/admin/edit/${esc(t.id)}">✏️</a></div>`).join("")}<div class="btns"><a class="btn sm sec" href="#/admin/new/${arg}~${u.unit}">➕ Topic in this unit</a></div></div>`).join("")||`<div class="empty">No content yet – add one with “New topic”.</div>`;
     const del=Object.entries(S.edits).filter(([id,e])=>e.subject===arg&&e.deleted);
     if(del.length) h+=`<div class="card"><b>🗑️ Deleted topics</b>${del.map(([id,e])=>`<div class="row" style="padding:6px 0"><span style="flex:1">${esc(id)}</span><button class="btn sm sec" onclick="revertEdit('${esc(id)}')">Restore</button></div>`).join("")}</div>`;
   }
@@ -540,24 +540,24 @@ async function loadUsers(){
 function adminEditor(sub,arg){
   let t,code,unit,isNew=sub==="new";
   if(isNew){[code,unit]=(arg||"").split("~");code=code||S.order[0];unit=unit||1;t={id:"",title:"",notes_html:"",tricks:[],solutions:[]}}
-  else{const x=findTopic(arg); if(!x) return `<div class="empty">Topic nahi mila</div>`; t=x.t;code=x.code;unit=x.u.unit}
+  else{const x=findTopic(arg); if(!x) return `<div class="empty">Topic not found</div>`; t=x.t;code=x.code;unit=x.u.unit}
   window._sols=JSON.parse(JSON.stringify(t.solutions||[]));
-  const h=crumb([["Admin","#/admin"],[code,"#/admin/s/"+code],[isNew?"Naya topic":"Edit"]])+`<h2>${isNew?"➕ Naya topic":"✏️ Edit topic"}</h2>
+  const h=crumb([["Admin","#/admin"],[code,"#/admin/s/"+code],[isNew?"New topic":"Edit"]])+`<h2>${isNew?"➕ New topic":"✏️ Edit topic"}</h2>
   <div class="card"><form id="edf" onsubmit="saveEdit(event,${isNew})">
    <input type="hidden" name="tid" value="${esc(t.id)}">
    <div class="row"><div style="flex:1"><label>Subject</label><select name="subject" ${isNew?"":"disabled"}>${S.order.map(c=>`<option ${c===code?"selected":""}>${c}</option>`).join("")}</select></div>
    <div style="width:110px"><label>Unit</label><input name="unit" type="number" min="1" max="10" value="${unit}" ${isNew?"":"disabled"}></div></div>
-   ${isNew?`<label>Unit title (agar naya unit ho)</label><input name="unitTitle" placeholder="optional">`:""}
+   ${isNew?`<label>Unit title (if it is a new unit)</label><input name="unitTitle" placeholder="optional">`:""}
    <label>Topic title</label><input name="ttl" required value="${esc(t.title)}">
    <label>Notes (HTML – &lt;h3&gt;, &lt;p&gt;, &lt;ul&gt;, &lt;table&gt;, inline &lt;svg&gt; diagram allowed)</label><textarea name="notes_html" style="min-height:220px">${esc(t.notes_html||"")}</textarea>
    <button type="button" class="btn sm sec" onclick="prevNotes()">👁️ Preview</button><div id="pv" class="notes"></div>
-   <label style="display:block;margin-top:12px">Tricks (ek line = ek trick)</label><textarea name="tricks">${esc((t.tricks||[]).join("\n"))}</textarea>
-   <label>Solutions</label><div id="solbox"></div><button type="button" class="btn sm sec" onclick="addSol()">➕ Question add karein</button>
-   <div class="btns" style="margin-top:16px"><button class="btn">💾 Save</button>${isNew?"":`<button type="button" class="btn bad" onclick="deleteTopic('${esc(t.id)}','${code}',${unit})">🗑️ Delete topic</button>${S.edits[t.id]?`<button type="button" class="btn sec" onclick="revertEdit('${esc(t.id)}')">↩️ Original par wapas</button>`:""}`}</div>
+   <label style="display:block;margin-top:12px">Tricks (one line = one trick)</label><textarea name="tricks">${esc((t.tricks||[]).join("\n"))}</textarea>
+   <label>Solutions</label><div id="solbox"></div><button type="button" class="btn sm sec" onclick="addSol()">➕ Add question</button>
+   <div class="btns" style="margin-top:16px"><button class="btn">💾 Save</button>${isNew?"":`<button type="button" class="btn bad" onclick="deleteTopic('${esc(t.id)}','${code}',${unit})">🗑️ Delete topic</button>${S.edits[t.id]?`<button type="button" class="btn sec" onclick="revertEdit('${esc(t.id)}')">↩️ Revert to original</button>`:""}`}</div>
   </form></div>`;
   setTimeout(drawSols,0); return h;
 }
-function drawSols(){const b=$("#solbox");if(!b)return;b.innerHTML=_sols.map((s,i)=>`<div class="qaedit"><label>Q${i+1}</label><input value="${esc(s.q)}" oninput="_sols[${i}].q=this.value"><label>Answer (HTML)</label><textarea oninput="_sols[${i}].a_html=this.value">${esc(s.a_html||"")}</textarea><button type="button" class="btn sm bad" onclick="_sols.splice(${i},1);drawSols()">Remove</button></div>`).join("")||`<p class="muted small">Koi question nahi.</p>`}
+function drawSols(){const b=$("#solbox");if(!b)return;b.innerHTML=_sols.map((s,i)=>`<div class="qaedit"><label>Q${i+1}</label><input value="${esc(s.q)}" oninput="_sols[${i}].q=this.value"><label>Answer (HTML)</label><textarea oninput="_sols[${i}].a_html=this.value">${esc(s.a_html||"")}</textarea><button type="button" class="btn sm bad" onclick="_sols.splice(${i},1);drawSols()">Remove</button></div>`).join("")||`<p class="muted small">No questions.</p>`}
 function addSol(){_sols.push({q:"",a_html:""});drawSols()}
 function prevNotes(){$("#pv").innerHTML=`<div class="card">${$("#edf").notes_html.value}</div>`}
 async function saveEdit(ev,isNew){
@@ -567,16 +567,16 @@ async function saveEdit(ev,isNew){
   const doc={subject:code,unit,title:f.ttl.value.trim(),notes_html:f.notes_html.value.replace(/<script[\s\S]*?<\/script>/gi,""),tricks:f.tricks.value.split("\n").map(s=>s.trim()).filter(Boolean),
     solutions:_sols.filter(s=>s.q.trim()).map(s=>({q:s.q.trim(),a_html:s.a_html||""})),deleted:false,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),by:S.user.email};
   if(isNew&&f.unitTitle&&f.unitTitle.value.trim()) doc.unitTitle=f.unitTitle.value.trim();
-  try{await db.collection("edits").doc(id).set(doc);await loadEdits();toast("Save ho gaya ✅");go("#/topic/"+id)}catch(e){toast("Error: "+e.message,5000)}
+  try{await db.collection("edits").doc(id).set(doc);await loadEdits();toast("Saved ✅");go("#/topic/"+id)}catch(e){toast("Error: "+e.message,5000)}
 }
-async function deleteTopic(id,code,unit){if(!confirm("Ye topic sabke liye chhup jayega. Pakka?"))return;
-  try{await db.collection("edits").doc(id).set({subject:code,unit,deleted:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),by:S.user.email});await loadEdits();toast("Delete ho gaya");go("#/admin/s/"+code)}catch(e){toast("Error: "+e.message,5000)}}
-async function revertEdit(id){if(!confirm("Is topic ke saare admin edits hata kar original (ya naya topic hai to poora hata) dein?"))return;
-  try{const c=(S.edits[id]||{}).subject;await db.collection("edits").doc(id).delete();await loadEdits();toast("Revert ho gaya");go("#/admin/s/"+(c||""))}catch(e){toast("Error: "+e.message,5000)}}
+async function deleteTopic(id,code,unit){if(!confirm("This topic will be hidden for everyone. Are you sure?"))return;
+  try{await db.collection("edits").doc(id).set({subject:code,unit,deleted:true,updatedAt:firebase.firestore.FieldValue.serverTimestamp(),by:S.user.email});await loadEdits();toast("Deleted");go("#/admin/s/"+code)}catch(e){toast("Error: "+e.message,5000)}}
+async function revertEdit(id){if(!confirm("Remove all admin edits of this topic and restore the original (or remove it fully if it is a new topic)?"))return;
+  try{const c=(S.edits[id]||{}).subject;await db.collection("edits").doc(id).delete();await loadEdits();toast("Reverted");go("#/admin/s/"+(c||""))}catch(e){toast("Error: "+e.message,5000)}}
 
 /* ================= PDF ================= */
 let _h2p=null;
-function loadH2P(){return _h2p||(_h2p=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=res;s.onerror=()=>{_h2p=null;rej(new Error("PDF library load nahi hui – internet check karein"))};document.head.appendChild(s)}))}
+function loadH2P(){return _h2p||(_h2p=new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";s.onload=res;s.onerror=()=>{_h2p=null;rej(new Error("PDF library failed to load – check your internet"))};document.head.appendChild(s)}))}
 const PDF_CSS=`.pdfdoc{width:720px;background:#fff;color:#111;font-family:"Noto Sans","Noto Sans Devanagari",sans-serif;font-size:13.5px;line-height:1.55;padding:8px 18px}
 .pdfdoc h1{font-size:22px;color:#3b2fc9;margin:0 0 4px}.pdfdoc h2{font-size:18px;color:#3b2fc9;border-bottom:2px solid #3b2fc9;padding-bottom:4px;margin:10px 0}
 .pdfdoc h3{font-size:15.5px;color:#3b2fc9;margin:12px 0 4px}.pdfdoc .meta{color:#666;font-size:11px;margin-bottom:8px}
@@ -608,7 +608,7 @@ function topicPdfHtml(x,withHead){
 }
 async function makePdf(fname,sections){ /* sections: array of html strings; each starts on a new page */
   if(!S.user){go("#/login");return}
-  const ov=$("#overlay");ov.style.display="flex";$("#ovTxt").textContent="PDF ban raha hai… ("+sections.length+" part)";
+  const ov=$("#overlay");ov.style.display="flex";$("#ovTxt").textContent="Creating PDF… ("+sections.length+" part)";
   try{
     await loadH2P(); if(document.fonts&&document.fonts.ready) await document.fonts.ready;
     const holder=document.createElement("div"); holder.style.cssText="position:fixed;left:-10000px;top:0;";
@@ -618,29 +618,32 @@ async function makePdf(fname,sections){ /* sections: array of html strings; each
     const scale=sections.length>8?1.4:2;
     const opt={margin:[10,8,12,8],filename:fname,image:{type:"jpeg",quality:0.9},html2canvas:{scale,useCORS:true,backgroundColor:"#ffffff",windowWidth:760},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:["figure","tr",".q","img"]}};
     let w=html2pdf().set(opt).from(els[0]).toPdf();
-    els.slice(1).forEach((el,i)=>{w=w.get("pdf").then(p=>{$("#ovTxt").textContent=`PDF ban raha hai… ${i+2}/${els.length}`;p.addPage()}).from(el).toContainer().toCanvas().toPdf()});
+    els.slice(1).forEach((el,i)=>{w=w.get("pdf").then(p=>{$("#ovTxt").textContent=`Creating PDF… ${i+2}/${els.length}`;p.addPage()}).from(el).toContainer().toCanvas().toPdf()});
     w=w.get("pdf").then(p=>{const n=p.internal.getNumberOfPages(),W=p.internal.pageSize.getWidth(),H=p.internal.pageSize.getHeight();
       for(let i=1;i<=n;i++){p.setPage(i);p.setFontSize(8);p.setTextColor(130,130,130);p.text(WATERMARK+"   |   "+i+"/"+n,W/2,H-4,{align:"center"})}});
     await w.save();
-    holder.remove(); toast("PDF download ho gayi ✅");
+    holder.remove(); toast("PDF downloaded ✅");
   }catch(e){console.error(e);toast("PDF error: "+e.message,5000)}
   ov.style.display="none";
 }
 function fn(s){return s.replace(/[^\w\-]+/g,"_").replace(/_+/g,"_").slice(0,60)+".pdf"}
 function pdfTopic(id){const x=findTopic(id);if(x)makePdf(fn(x.code+"_"+x.t.title),[topicPdfHtml(x,true)])}
-function pdfUnit(code,unit){const s=subj(code),u=s.units.find(v=>String(v.unit)===String(unit));if(!u||!(u.topics||[]).length)return toast("Is unit mein topic nahi");
+function pdfUnit(code,unit){const s=subj(code),u=s.units.find(v=>String(v.unit)===String(unit));if(!u||!(u.topics||[]).length)return toast("No topics in this unit");
   const secs=u.topics.map((t,i)=>(i===0?`<h1>${esc(s.name)} (${code})</h1><div class="meta">Unit ${u.unit}: ${esc(u.title)} • ${u.topics.length} topics</div>`:"")+topicPdfHtml({s,u,t,code},false));
   makePdf(fn(code+"_Unit"+u.unit+"_"+u.title),secs)}
 function pdfSubject(code){const s=subj(code);const secs=[];
   const syl=(s.syllabus||[]).map(u=>`<h3>Unit ${u.unit}: ${esc(u.title)}</h3><ol>${(u.topics||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ol>`).join("");
   secs.push(`<h1>${s.icon||""} ${esc(s.name)} (${code})</h1><div class="meta">RGPV B.Tech 1st Year • Complete Notes</div><h2>Syllabus</h2>${syl||"—"}`);
   (s.units||[]).forEach(u=>(u.topics||[]).forEach((t,i)=>secs.push((i===0?`<h1>Unit ${u.unit}: ${esc(u.title)}</h1>`:"")+topicPdfHtml({s,u,t,code},false))));
-  if(secs.length<2)return toast("Is subject ke notes abhi nahi hain");
+  if(secs.length<2)return toast("Notes for this subject are not available yet");
   makePdf(fn(code+"_"+s.name+"_Complete"),secs)}
 
 /* ================= ROUTER ================= */
-function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20261223)return "";const late=d>20261216;
-  return `<div class="card" style="border-left:4px solid ${late?"var(--bad)":"var(--acc)"}"><b>📢 Exam form notice</b><p style="margin:6px 0">${late?"Bina late fee ki date nikal gayi. Late fee ke saath form <b>23 Dec 2026</b> tak bhar sakte hain.":"1st sem exam form bina late fee <b>16 Dec 2026</b> tak. Late fee ke saath 17–23 Dec 2026."}</p><a href="https://www.rgpv.ac.in/AboutRGTU/Examination.aspx" target="_blank" rel="noopener">RGPV exam form page ↗</a><div class="meta" style="font-size:12px;color:var(--mut)">RGPV academic calendar 2026-27 ke anusaar. Apne college se confirm karein.</div></div>`}
+function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20270123)return "";
+  const foot=`<div class="meta" style="font-size:12px;color:var(--mut)">As per the RGPV academic calendar 2026-27 (tentative). Please confirm your exact paper dates with your college.</div>`;
+  if(d>=20261223) return `<div class="card" style="border-left:4px solid var(--ok)"><b>📝 End-sem exams are on</b><p style="margin:6px 0">RGPV odd-semester end-sem exams (theory and practical) run from <b>23 Dec 2026</b> to <b>23 Jan 2027</b>. Check your paper-wise time table on the RGPV site. All the best!</p><a href="https://rgpv.ac.in/Uni/frm_ViewTT.aspx" target="_blank" rel="noopener">RGPV time table ↗</a>${foot}</div>`;
+  const late=d>20261216;
+  return `<div class="card" style="border-left:4px solid ${late?"var(--bad)":"var(--acc)"}"><b>📢 Exam form notice</b><p style="margin:6px 0">${late?"The no-late-fee date has passed. With late fee, the form can be filled until <b>23 Dec 2026</b>. ":"1st sem exam form without late fee until <b>16 Dec 2026</b>. With late fee: 17–23 Dec 2026."} End-sem exams: 23 Dec 2026 to 23 Jan 2027.</p><a href="https://www.rgpv.ac.in/AboutRGTU/Examination.aspx" target="_blank" rel="noopener">RGPV exam form page ↗</a>${foot}</div>`}
 function render(){
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
   let html;
