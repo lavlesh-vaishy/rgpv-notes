@@ -161,6 +161,7 @@ html.dark #app-loader .ring{background:rgba(30,32,50,.6);border-color:rgba(255,2
   <a href="#/syllabus" data-t="syllabus"><span>📋</span>Syllabus</a>
   <a href="#/notes" data-t="notes"><span>📁</span>Notes</a>
   <a href="#/solutions" data-t="solutions"><span>✅</span>Solutions</a>
+  <a href="#/timetable" data-t="timetable"><span>🗓️</span>Time Table</a>
   <a href="#/me" data-t="me"><span>👤</span>Account</a>
 </nav>
 <main id="app"><div class="empty"><div class="spin"></div>Loading…</div></main>
@@ -336,7 +337,7 @@ function vHome(){
   setTitle("📚 RGPV Notes");
   const last=LS.get("last",null), lt=last&&findTopic(last);
   let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group ${grp()} • Syllabus, Notes (with diagrams), Solutions and PDF – all in one place, in simple English.</p></div>`;
-  h+=grpToggle()+newYearNotice()+examNotice();
+  h+=grpToggle()+newYearNotice()+examNotice()+schNotice();
   if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Continue reading</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
   h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"loading…":S.missing[c]?"Coming Soon":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
@@ -675,6 +676,11 @@ function updAv(){const b=document.getElementById("avBtn");if(!b)return;const p=S
 /* ================= ROUTER ================= */
 function newYearNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d<20270101||d>20270107)return "";
   return `<div class="card" style="border-left:4px solid var(--acc)"><b>🎉 Happy New Year 2027!</b><p style="margin:6px 0">Wishing you a great year ahead and the very best for your end-sem exams. Keep revising, stay calm, and give it your best. All the best! 💪</p></div>`}
+function schNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20270131)return "";
+  return `<div class="card" style="border-left:4px solid var(--acc)"><b>🎓 Scholarship notice 2026-27</b><p style="margin:6px 0"><b>NSP (National Scholarship Portal):</b> open for 2026-27 since 1 June 2026. PM-USP Central Sector Scholarship (fresh and renewal): last date for students was <b>31 Dec 2026</b>; institute verification till <b>15 Jan 2027</b>, L2 verification till <b>31 Jan 2027</b>. If you applied, make sure your college verifies it before 15 Jan.</p><p style="margin:6px 0"><b>MP scholarships (MMVY / Post-Matric / Gaon Ki Beti):</b> 2026-27 dates are set on the MP portals. Check the latest notice before you apply.</p><div class="btns"><a class="btn sm" href="https://scholarships.gov.in/" target="_blank" rel="noopener">NSP</a><a class="btn sm sec" href="https://www.medhavikalyan.mp.gov.in/Home.aspx" target="_blank" rel="noopener">MMVY portal</a><a class="btn sm sec" href="https://hescholarship.mp.gov.in/" target="_blank" rel="noopener">MP Scholarship 2.0</a></div></div>`}
+function vTimetable(){
+  return `<h2>🗓️ RGPV Time Table</h2><div class="card" style="border-left:4px solid var(--ok)"><b>End-sem exams, odd semester 2026-27</b><p style="margin:6px 0">Theory and practical exams: <b>23 Dec 2026 to 23 Jan 2027</b> (RGPV academic calendar 2026-27, tentative). Results are expected in February 2027.</p><p style="margin:6px 0">The paper-wise B.Tech I semester (Group A / Group B) time table is not on the RGPV time table page yet (checked 2 Jan 2027; only VII and VIII sem are listed). Open the official page below and choose <b>B.Tech</b> to see the latest one.</p><div class="btns"><a class="btn sm" href="https://www.rgpv.ac.in/Uni/frm_ViewTT.aspx" target="_blank" rel="noopener">📄 Official RGPV Time Table</a><a class="btn sm sec" href="https://www.rgpv.ac.in/PDF/AcadCale_26-27.pdf" target="_blank" rel="noopener">Academic Calendar 2026-27</a><a class="btn sm sec" href="https://www.rgpv.ac.in/AboutRGTU/Examination.aspx" target="_blank" rel="noopener">Exam notifications</a></div></div>`+schNotice();
+}
 function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20270123)return "";
   const foot=`<div class="meta" style="font-size:12px;color:var(--mut)">As per the RGPV academic calendar 2026-27 (tentative). Please confirm your exact paper dates with your college.</div>`;
   if(d>=20261223) return `<div class="card" style="border-left:4px solid var(--ok)"><b>📝 End-sem exams are on</b><p style="margin:6px 0">RGPV odd-semester end-sem exams (theory and practical) run from <b>23 Dec 2026</b> to <b>23 Jan 2027</b>. Check your paper-wise time table on the RGPV site. All the best!</p><a href="https://rgpv.ac.in/Uni/frm_ViewTT.aspx" target="_blank" rel="noopener">RGPV time table ↗</a>${foot}</div>`;
@@ -696,6 +702,7 @@ function render(){
     case "soltopic": html=vTopic(a,"sol");break;
     case "search": html=vSearch(a||"");break;
     case "bookmarks": html=vBookmarks();break;
+    case "timetable": html=vTimetable();break;
     case "login": html=S.user?vMe():vLogin("login");break;
     case "signup": html=S.user?vMe():vLogin("signup");break;
     case "forgot": html=vLogin("forgot");break;
@@ -704,7 +711,7 @@ function render(){
     default: html=vHome();
   }
   $("#app").innerHTML=html+wmHtml();
-  const tab={papers:"home",paper:"home",review:"me",syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
+  const tab={papers:"home",paper:"home",review:"me",syllabus:"syllabus",notes:"notes",topic:"notes",solutions:"solutions",soltopic:"solutions",timetable:"timetable",me:"me",login:"me",signup:"me",forgot:"me",admin:"me"}[r]||(r?"":"home");
   document.querySelectorAll("#tabs a").forEach(x=>x.classList.toggle("on",x.dataset.t===tab));
   $("#backBtn").style.visibility=r?"visible":"hidden";
 }
