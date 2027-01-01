@@ -138,9 +138,15 @@ html.dark #app-loader .ring{background:rgba(30,32,50,.6);border-color:rgba(255,2
 .wm{text-align:center;font-size:12px;color:var(--mut);margin:22px 0 6px;line-height:1.8}
 .wm a{text-decoration:none;font-weight:600}
 .stars{display:flex;gap:6px;font-size:30px;margin:6px 0 10px}.stars button{background:none;border:0;font-size:30px;cursor:pointer;color:#c9c9d6;padding:0}.stars button.on{color:var(--acc)}
+#nyfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#avBtn{padding:0;width:34px;height:34px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px}
+#avBtn img,.avbig img{width:100%;height:100%;object-fit:cover;display:block}
+.avbig{width:84px;height:84px;border-radius:50%;overflow:hidden;margin:0 auto 8px;background:var(--bd);display:flex;align-items:center;justify-content:center;font-size:40px;border:3px solid var(--acc)}
+.avpick{display:flex;align-items:center;gap:10px;margin:6px 0}.avpick .avbig{width:56px;height:56px;font-size:26px;margin:0;border-width:2px}
 </style>
 </head>
 <body>
+<canvas id="nyfx" aria-hidden="true"></canvas>
 <div id="app-loader" role="status" aria-label="Loading"><div class="ring"><div class="spin"></div></div><div class="lt">RGPV Notes</div></div>
 <script>(function(){var d=false;function h(){if(d)return;d=true;var l=document.getElementById("app-loader");if(!l)return;l.classList.add("hide");setTimeout(function(){l.remove()},400)}window.addEventListener("load",h);setTimeout(h,2500)})();</script>
 <header>
@@ -148,6 +154,7 @@ html.dark #app-loader .ring{background:rgba(30,32,50,.6);border-color:rgba(255,2
   <h1 id="hTitle">📚 RGPV Notes</h1>
   <button title="Search" onclick="go('#/search')">🔍</button>
   <button id="themeBtn" title="Dark/Light" onclick="toggleTheme()">🌙</button>
+  <button id="avBtn" title="Account / profile photo" onclick="go(S.user?'#/me':'#/login')">👤</button>
 </header>
 <nav class="tabs" id="tabs">
   <a href="#/" data-t="home"><span>🏠</span>Home</a>
@@ -268,6 +275,7 @@ function initFirebase(){
       S.authReady=true;
       if(u){ try{await db.collection("users").doc(u.uid).set({email:u.email,name:u.displayName||"",lastLogin:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}
              try{const d=await db.collection("users").doc(u.uid).get();S.profile=d.exists?d.data():{}}catch(e){S.profile={}}
+             try{if(S.profile.photo)LS.set("photo_"+u.uid,S.profile.photo);updAv()}catch(e){}
              if(S._pendingAlert){const k=S._pendingAlert;S._pendingAlert=null;loginAlert(k)}
              await loadEdits(); }
       else {S.edits={};S.cache={};S.profile=null}
@@ -300,7 +308,7 @@ async function doSignup(ev){ev.preventDefault();const f=ev.target;const b=f.quer
   try{const c=await auth.createUserWithEmailAndPassword(f.email.value.trim(),f.pw.value);
     if(f.uname.value.trim()) await c.user.updateProfile({displayName:f.uname.value.trim()});
     try{await db.collection("users").doc(c.user.uid).set({email:c.user.email,name:f.uname.value.trim(),college:f.college.value.trim(),createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true})}catch(e){}
-    S.profile={name:f.uname.value.trim(),college:f.college.value.trim(),email:c.user.email};S.user=c.user;S._pendingAlert=null;loginAlert("signup");
+    S.profile={name:f.uname.value.trim(),college:f.college.value.trim(),email:c.user.email};if(S._suPhoto){savePhoto(S._suPhoto,true);S._suPhoto=null}S.user=c.user;S._pendingAlert=null;loginAlert("signup");
     try{await c.user.sendEmailVerification()}catch(e){}
     toast("Account created! A verification email has been sent. ✅",4000);go(LS.get("after","#/notes"))}catch(e){toast(authErr(e),4000)}b.disabled=false}
 async function doForgot(ev){ev.preventDefault();const f=ev.target;
@@ -491,17 +499,17 @@ function vBookmarks(){
 function vLogin(kind){
   setTitle("👤 Account");
   if(!S.fbOk) return `<div class="card">Login is being set up. Please try again in a while.</div>`;
-  if(kind==="signup") return `<div class="card"><h2>New account</h2><form onsubmit="doSignup(event)"><label>Name</label><input name="uname" required placeholder="Aapka naam"><label>College</label><input name="college" required placeholder="College name"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><p class="small muted">When you sign up / log in, your name, college and email are sent to the admin (Lavlesh Vaishy) as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Already have an account? <a href="#/login">Login</a></p></div>`;
+  if(kind==="signup") return `<div class="card"><h2>New account</h2><form onsubmit="doSignup(event)"><label>Name</label><input name="uname" required placeholder="Your name"><label>College</label><input name="college" required placeholder="College name"><label>Profile photo (optional)</label><div class="avpick"><div class="avbig" id="suAv">👤</div><input type="file" accept="image/*" onchange="pickPhoto(this,'suAv')"></div><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password (min 6)</label><input name="pw" type="password" minlength="6" required autocomplete="new-password"><p class="small muted">When you sign up / log in, your name, college and email are sent to the admin (Lavlesh Vaishy) as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Sign up</button></form><p class="small">Already have an account? <a href="#/login">Login</a></p></div>`;
   if(kind==="forgot") return `<div class="card"><h2>Forgot password?</h2><form onsubmit="doForgot(event)"><label>Email</label><input name="email" type="email" required><button class="btn" style="width:100%;justify-content:center">Send reset link</button></form><p class="small"><a href="#/login">← Login</a></p></div>`;
-  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><p class="small muted">When you log in, your name, college and email are sent to the admin as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Forgot password?</a> • <a href="#/signup">Create new account</a></p><p class="small muted"><a href="privacy.html">Privacy Policy</a></p></div>`;
+  return `<div class="card"><h2>Login</h2><form onsubmit="doLogin(event)"><label>Email</label><input name="email" type="email" required autocomplete="email"><label>Password</label><input name="pw" type="password" required autocomplete="current-password"><p class="small muted">When you log in, your name, college and email are sent to the admin as an email alert. <a href="privacy.html">Privacy Policy</a></p><button class="btn" style="width:100%;justify-content:center">Login</button></form><p class="small"><a href="#/forgot">Forgot password?</a> • <a href="#/signup">Create new account</a></p><p class="small muted">📷 After you log in, you can add a profile photo from the Account page.</p><p class="small muted"><a href="privacy.html">Privacy Policy</a></p></div>`;
 }
 
 function vMe(){
   setTitle("👤 Account");
   if(!S.user) return vLogin("login");
   const u=S.user;
-  return `<div class="card"><div style="font-size:36px">👤</div><b>${esc(u.displayName||"Student")}</b><div class="muted small">${esc(u.email)} ${u.emailVerified?"✅ verified":"• email not verified"}</div>
-   ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email bheja ✅')).catch(e=>toast(e.message))">Resend verification email</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">I have verified</button></div>`}
+  return `<div class="card" style="text-align:center"><div class="avbig">${myPhoto()?`<img src="${myPhoto()}" alt="Profile photo">`:"👤"}</div><label class="btn sm sec" style="cursor:pointer">📷 ${myPhoto()?"Change photo":"Add profile photo"}<input type="file" accept="image/*" style="display:none" onchange="pickPhoto(this,null,true)"></label>${myPhoto()?` <button class="btn sm sec" onclick="savePhoto('')">Remove</button>`:""}<br><b>${esc(u.displayName||"Student")}</b><div class="muted small">${esc(u.email)} ${u.emailVerified?"✅ verified":"• email not verified"}</div>
+   ${u.emailVerified?"":`<div class="btns"><button class="btn sm sec" onclick="S.user.sendEmailVerification().then(()=>toast('Verification email sent ✅')).catch(e=>toast(e.message))">Resend verification email</button><button class="btn sm sec" onclick="S.user.reload().then(()=>{S.isAdmin=!!(S.user.emailVerified&&ADMIN_EMAILS.includes(S.user.email.toLowerCase()));render()})">I have verified</button></div>`}
    <div class="btns">${S.isAdmin?`<a class="btn" href="#/admin">🛠️ Admin Panel</a>`:""}<a class="btn sec" href="#/bookmarks">⭐ Bookmarks</a><button class="btn bad" onclick="logout()">Logout</button></div></div>
    ${ADMIN_EMAILS.includes((u.email||"").toLowerCase())&&!u.emailVerified?`<div class="card small">To use the Admin panel, first verify your email (link in inbox/spam), then tap “I have verified”.</div>`:""}
    ${S.profile&&!S.profile.college?`<div class="card small"><b>🏫 Add your college</b><form onsubmit="saveCollege(event)"><input name="college" required placeholder="College name"><button class="btn sm">Save</button></form></div>`:""}
@@ -638,6 +646,32 @@ function pdfSubject(code){const s=subj(code);const secs=[];
   if(secs.length<2)return toast("Notes for this subject are not available yet");
   makePdf(fn(code+"_"+s.name+"_Complete"),secs)}
 
+/* ================= PROFILE PHOTO ================= */
+function myPhoto(){return (S.profile&&S.profile.photo)||(S.user&&LS.get("photo_"+S.user.uid,""))||""}
+function shrinkImg(file){return new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=no;im.onload=()=>{const z=192,c=document.createElement("canvas");c.width=c.height=z;const k=Math.min(im.width,im.height),x=c.getContext("2d");x.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,z,z);ok(c.toDataURL("image/jpeg",.8))};im.src=r.result};r.readAsDataURL(file)})}
+async function pickPhoto(inp,prevId,save){const f=inp.files&&inp.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast("Please choose an image file");return}
+  try{const d=await shrinkImg(f);if(prevId){const p=document.getElementById(prevId);if(p)p.innerHTML=`<img src="${d}" alt="">`;S._suPhoto=d}if(save)savePhoto(d)}catch(e){toast("Could not read this image")}}
+async function savePhoto(d,quiet){if(!S.user)return;const uid=S.user.uid;S.profile={...(S.profile||{}),photo:d};LS.set("photo_"+uid,d);updAv();
+  try{await db.collection("users").doc(uid).set({photo:d},{merge:true});if(!quiet)toast(d?"Profile photo saved ✅":"Photo removed")}catch(e){if(!quiet)toast("Saved on this device. Cloud sync failed: "+e.message,4000)}
+  if(!quiet)render()}
+function updAv(){const b=document.getElementById("avBtn");if(!b)return;const p=S.user?myPhoto():"";b.innerHTML=p?`<img src="${p}" alt="Profile">`:(S.user?"🙂":"👤");b.title=S.user?"Account":"Login"}
+/* ================= NEW YEAR BACKGROUND (1–7 Jan 2027) ================= */
+(function(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();const cv=document.getElementById("nyfx");
+  if(!cv)return;if(d<20270101||d>20270107||matchMedia("(prefers-reduced-motion: reduce)").matches){cv.remove();return}
+  const x=cv.getContext("2d"),C=["#ffd54f","#ff7043","#ec407a","#7e57c2","#42a5f5","#66bb6a","#ffca28"];let W,H,dpr,P=[],B=[],last=0,nextFw=0;
+  function rs(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}rs();addEventListener("resize",rs);
+  const N=Math.min(60,Math.round(W*H/16000));for(let i=0;i<N;i++)P.push(mk(true));
+  function mk(any){return{x:Math.random()*W,y:any?Math.random()*H:-10,s:3+Math.random()*4,vy:.4+Math.random()*.9,vx:-.3+Math.random()*.6,r:Math.random()*6,vr:-.05+Math.random()*.1,c:C[Math.random()*C.length|0],k:Math.random()<.3}}
+  function fw(){const cx=W*(.15+Math.random()*.7),cy=H*(.12+Math.random()*.35),c=C[Math.random()*C.length|0];for(let i=0;i<36;i++){const a=i/36*Math.PI*2,v=1.2+Math.random()*1.8;B.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+  function fr(ts){requestAnimationFrame(fr);if(document.hidden||ts-last<33)return;last=ts;x.clearRect(0,0,W,H);
+    const dk=document.documentElement.classList.contains("dark");x.globalAlpha=dk?.75:.55;
+    for(const p of P){p.y+=p.vy;p.x+=p.vx+Math.sin((p.y+p.r*40)/40)*.3;p.r+=p.vr;if(p.y>H+10)Object.assign(p,mk(false));
+      x.fillStyle=p.c;if(p.k){x.beginPath();x.arc(p.x,p.y,p.s/2,0,7);x.fill()}else{x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}}
+    if(ts>nextFw){fw();nextFw=ts+2600+Math.random()*2600}
+    B=B.filter(b=>b.l>0);for(const b of B){b.x+=b.vx;b.y+=b.vy;b.vy+=.03;b.vx*=.985;b.l-=.016;x.globalAlpha=Math.max(0,b.l)*(dk?.9:.7);x.fillStyle=b.c;x.beginPath();x.arc(b.x,b.y,1.8,0,7);x.fill()}
+    x.globalAlpha=1}
+  requestAnimationFrame(fr)})();
+
 /* ================= ROUTER ================= */
 function newYearNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d<20270101||d>20270107)return "";
   return `<div class="card" style="border-left:4px solid var(--acc)"><b>🎉 Happy New Year 2027!</b><p style="margin:6px 0">Wishing you a great year ahead and the very best for your end-sem exams. Keep revising, stay calm, and give it your best. All the best! 💪</p></div>`}
@@ -647,6 +681,7 @@ function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1
   const late=d>20261216;
   return `<div class="card" style="border-left:4px solid ${late?"var(--bad)":"var(--acc)"}"><b>📢 Exam form notice</b><p style="margin:6px 0">${late?"The no-late-fee date has passed. With late fee, the form can be filled until <b>23 Dec 2026</b>. ":"1st sem exam form without late fee until <b>16 Dec 2026</b>. With late fee: 17–23 Dec 2026."} End-sem exams: 23 Dec 2026 to 23 Jan 2027.</p><a href="https://www.rgpv.ac.in/AboutRGTU/Examination.aspx" target="_blank" rel="noopener">RGPV exam form page ↗</a>${foot}</div>`}
 function render(){
+  try{updAv()}catch(e){}
   const h=decodeURIComponent(location.hash.replace(/^#\/?/,"")); const [r,a,b]=h.split("/");
   let html;
   if((!S.authReady&&["notes","solutions","topic","soltopic","admin","me","review"].includes(r))||(!S.contentReady&&["syllabus","papers","paper","notes","solutions","topic","soltopic","search","bookmarks","admin"].includes(r))) html=`<div class="empty"><div class="spin"></div>Loading…</div>`;
