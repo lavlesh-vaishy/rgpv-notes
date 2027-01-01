@@ -328,7 +328,7 @@ function vHome(){
   setTitle("📚 RGPV Notes");
   const last=LS.get("last",null), lt=last&&findTopic(last);
   let h=`<div class="hero"><h2>RGPV B.Tech 1st Year</h2><p>Group ${grp()} • Syllabus, Notes (with diagrams), Solutions and PDF – all in one place, in simple English.</p></div>`;
-  h+=grpToggle()+examNotice();
+  h+=grpToggle()+newYearNotice()+examNotice();
   if(lt&&S.user) h+=`<a class="item" href="#/topic/${esc(last)}"><div class="ic">▶️</div><div class="t"><b>Continue reading</b><small>${esc(lt.t.title)} • ${esc(lt.code)} Unit ${lt.u.unit}</small></div><div class="ar">›</div></a>`;
   h+=`<div class="grid">`+gCodes().map(c=>{const s=subj(c);return `<a class="tile" href="#/notes/${c}"><div class="e">${s.icon||"📘"}</div><b>${esc(s.name)}</b><small>${c} • ${S.pending[c]?"loading…":S.missing[c]?"Coming Soon":topicCount(s)+" topics"}</small></a>`}).join("")+`</div>`;
   h+=`<div class="grid">
@@ -639,6 +639,8 @@ function pdfSubject(code){const s=subj(code);const secs=[];
   makePdf(fn(code+"_"+s.name+"_Complete"),secs)}
 
 /* ================= ROUTER ================= */
+function newYearNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d<20270101||d>20270107)return "";
+  return `<div class="card" style="border-left:4px solid var(--acc)"><b>🎉 Happy New Year 2027!</b><p style="margin:6px 0">Wishing you a great year ahead and the very best for your end-sem exams. Keep revising, stay calm, and give it your best. All the best! 💪</p></div>`}
 function examNotice(){const t=new Date(),d=t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate();if(d>20270123)return "";
   const foot=`<div class="meta" style="font-size:12px;color:var(--mut)">As per the RGPV academic calendar 2026-27 (tentative). Please confirm your exact paper dates with your college.</div>`;
   if(d>=20261223) return `<div class="card" style="border-left:4px solid var(--ok)"><b>📝 End-sem exams are on</b><p style="margin:6px 0">RGPV odd-semester end-sem exams (theory and practical) run from <b>23 Dec 2026</b> to <b>23 Jan 2027</b>. Check your paper-wise time table on the RGPV site. All the best!</p><a href="https://rgpv.ac.in/Uni/frm_ViewTT.aspx" target="_blank" rel="noopener">RGPV time table ↗</a>${foot}</div>`;
